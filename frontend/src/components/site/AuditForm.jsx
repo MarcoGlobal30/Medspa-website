@@ -101,10 +101,14 @@ export default function AuditForm() {
       toast.success("Audit request received");
     } catch (e2) {
       console.error(e2);
-      toast.error(
-        e2?.response?.data?.detail ||
-          "Could not submit your request. Please try again in a moment."
-      );
+      const detail = e2?.response?.data?.detail;
+      let msg = "Could not submit your request. Please try again in a moment.";
+      if (typeof detail === "string") msg = detail;
+      else if (Array.isArray(detail) && detail[0]?.msg) {
+        const field = detail[0]?.loc?.slice(-1)?.[0] || "field";
+        msg = `Please check your ${String(field).replaceAll("_", " ")}: ${detail[0].msg}`;
+      }
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
