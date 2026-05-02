@@ -25,7 +25,7 @@ export default function CalendarSection() {
         <div className="max-w-3xl mx-auto text-center">
           <div className="msb-eyebrow">Prefer to book directly?</div>
           <h2 className="msb-h2 mt-3">
-            Book your 15-minute audit call.
+            Book your 15-minute Booking Leak Audit.
           </h2>
           <p className="msb-body mt-5">
             Pick a time that works for you. We’ll review your booking flow live
@@ -55,7 +55,7 @@ export default function CalendarSection() {
                   className="btn-gold"
                   data-testid="calendar-book-call-cta"
                 >
-                  Book Your 15-Minute Audit Call
+                  Book Your 15-Minute Booking Leak Audit
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
@@ -99,7 +99,7 @@ export default function CalendarSection() {
                 className="btn-primary mt-8"
                 data-testid="calendar-fallback-cta"
               >
-                Book Your 15-Minute Audit Call
+                Book Your 15-Minute Booking Leak Audit
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>

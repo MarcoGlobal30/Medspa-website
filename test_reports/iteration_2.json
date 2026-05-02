@@ -1,0 +1,33 @@
+{
+  "summary": "Iteration 2 verified admin auth additions and CTA label renames for MedSpaBookings.co. 20/20 pytest backend tests pass (including regression of public POST and new HTTP Basic protection on GET /api/audit-requests, GET /api/admin/leads, POST /api/admin/login). Frontend /admin login → dashboard → CSV export → logout flow works end-to-end. Both Calendar CTA and post-submit CTA labels updated to 'Book Your 15-Minute Booking Leak Audit'. Landing-page regressions (hero, scroll-to-form, form submit success, FAQ accordion, mobile sticky CTA, Calendly iframe) all pass.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Admin.jsx console warning: 'Select is changing from uncontrolled to controlled' originates from AuditForm Select (value={data.biggest_issue || undefined}). Set initial value to '' or use a stable undefined to avoid mode switch. Not a blocker.",
+    "Admin auth uses HTTP Basic over the preview URL (TLS). Credentials are stored in sessionStorage as base64 on the client — acceptable for a soft gate but document that this is not meant to replace real auth. Consider rate-limiting /api/admin/login to deter brute-force.",
+    "require_admin returns 503 when ADMIN_PASSWORD is empty, but credentials.username could be empty too; minor robustness nit — fine as-is since compare_digest handles empty strings safely.",
+    "AuditForm error path still renders FastAPI 422 'detail' array as raw text in toast (from iteration 1) — unchanged this round."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "100% (20/20)", "frontend": "100%"},
+  "test_credentials": "admin / ChangeMe!MSB2025 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "A handful of TEST_-prefixed audit_requests rows inserted into Mongo (test_database.audit_requests) during pytest + one Playwright regression submission ('TEST_Regression User'). Safe to purge.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests expanded in /app/backend/tests/backend_test.py to cover admin auth: TestAuditRequestsPublicPost (unauthenticated POST still works + exact thank-you message), TestAuditRequestsProtectedGet (401 no-auth, 401 wrong creds, 200 with admin basic auth), TestAdminEndpoints (/admin/login + /admin/leads — 401 paths, 200 with shape assertions {total, items[...]}). Frontend Playwright verified: /admin login form (admin-login-form), wrong-pw error (admin-login-error = 'Invalid username or password.'), dashboard unlocked (admin-export-csv visible), 11 lead cards rendered with Mail/Phone/Website/Instagram rows, CSV download (medspabookings-leads-YYYY-MM-DD.csv), logout clears sessionStorage 'msb_admin_basic' and returns to login. Landing: calendar-book-call-cta and post-submit-book-call-cta both read 'Book Your 15-Minute Booking Leak Audit'; Calendly iframe src = https://calendly.com/admin-marcoglobals/15min; hero CTA scrolls to #audit-form; FAQ item-1 aria-expanded toggles to true; sticky-mobile-cta visible at 390x844.",
+  "rca_of_the_issue": "N/A — no bugs found in this iteration."
+}

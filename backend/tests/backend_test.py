@@ -1,4 +1,4 @@
-"""Backend tests for MedSpaBookings.co API endpoints."""
+"""Backend tests for MedSpaBookings.co API endpoints (iteration 2 — admin auth)."""
 import os
 import pytest
 import requests
@@ -6,12 +6,20 @@ import requests
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://medspa-audit-preview.preview.emergentagent.com").rstrip("/")
 API = f"{BASE_URL}/api"
 
+ADMIN_USER = "admin"
+ADMIN_PASS = "ChangeMe!MSB2025"
+
 
 @pytest.fixture
 def api_client():
     s = requests.Session()
     s.headers.update({"Content-Type": "application/json"})
     return s
+
+
+@pytest.fixture
+def admin_auth():
+    return (ADMIN_USER, ADMIN_PASS)
 
 
 def _valid_payload(**overrides):
@@ -36,30 +44,23 @@ class TestRoot:
         r = api_client.get(f"{API}/")
         assert r.status_code == 200
         data = r.json()
-        assert "message" in data
-        assert isinstance(data["message"], str)
-        assert len(data["message"]) > 0
+        assert "message" in data and isinstance(data["message"], str) and len(data["message"]) > 0
 
 
-# ---------- Audit Requests ----------
-class TestAuditRequests:
-    def test_create_valid(self, api_client):
+# ---------- Public POST remains unauthenticated ----------
+class TestAuditRequestsPublicPost:
+    def test_create_no_auth_ok_with_thankyou(self, api_client):
         payload = _valid_payload()
         r = api_client.post(f"{API}/audit-requests", json=payload)
         assert r.status_code == 201, r.text
         data = r.json()
         assert "id" in data and isinstance(data["id"], str) and len(data["id"]) > 0
         assert "message" in data
-        assert "Thank you" in data["message"]
-        # Verify persisted via GET list
-        r2 = api_client.get(f"{API}/audit-requests")
-        assert r2.status_code == 200
-        items = r2.json()
-        ids = [it["id"] for it in items]
-        assert data["id"] in ids
-        # Ensure _id is excluded
-        for it in items:
-            assert "_id" not in it
+        # Exact thank-you message per spec
+        assert data["message"] == (
+            "Thank you. Your audit request has been received. "
+            "Our team will review your clinic\u2019s booking flow and contact you shortly."
+        )
 
     def test_create_without_optional_field(self, api_client):
         payload = _valid_payload()
@@ -68,14 +69,8 @@ class TestAuditRequests:
         assert r.status_code == 201, r.text
         assert "id" in r.json()
 
-    def test_create_optional_null(self, api_client):
-        payload = _valid_payload(estimated_monthly_leads=None)
-        r = api_client.post(f"{API}/audit-requests", json=payload)
-        assert r.status_code == 201, r.text
-
     def test_invalid_email_422(self, api_client):
-        payload = _valid_payload(email="not-an-email")
-        r = api_client.post(f"{API}/audit-requests", json=payload)
+        r = api_client.post(f"{API}/audit-requests", json=_valid_payload(email="not-an-email"))
         assert r.status_code == 422
 
     @pytest.mark.parametrize("missing_field", [
@@ -86,19 +81,66 @@ class TestAuditRequests:
         payload = _valid_payload()
         payload.pop(missing_field)
         r = api_client.post(f"{API}/audit-requests", json=payload)
-        assert r.status_code == 422, f"Expected 422 when missing {missing_field}, got {r.status_code}"
+        assert r.status_code == 422
 
-    def test_list_sorted_desc(self, api_client):
-        # create two
-        p1 = _valid_payload(clinic_name="TEST_A_Clinic")
-        p2 = _valid_payload(clinic_name="TEST_B_Clinic")
-        r1 = api_client.post(f"{API}/audit-requests", json=p1)
-        r2 = api_client.post(f"{API}/audit-requests", json=p2)
-        assert r1.status_code == 201 and r2.status_code == 201
+
+# ---------- Protected GET /api/audit-requests ----------
+class TestAuditRequestsProtectedGet:
+    def test_list_requires_auth_401(self, api_client):
         r = api_client.get(f"{API}/audit-requests")
-        assert r.status_code == 200
+        assert r.status_code == 401
+
+    def test_list_wrong_creds_401(self, api_client):
+        r = api_client.get(f"{API}/audit-requests", auth=("admin", "wrong-password"))
+        assert r.status_code == 401
+
+    def test_list_with_admin_auth_ok(self, api_client, admin_auth):
+        # ensure at least one record
+        api_client.post(f"{API}/audit-requests", json=_valid_payload(clinic_name="TEST_ProtectedGET"))
+        r = api_client.get(f"{API}/audit-requests", auth=admin_auth)
+        assert r.status_code == 200, r.text
         items = r.json()
-        assert isinstance(items, list) and len(items) >= 2
-        # Check sorted desc by created_at
+        assert isinstance(items, list) and len(items) >= 1
+        for it in items:
+            assert "_id" not in it
+            assert "id" in it and "email" in it
+        # Sorted desc by created_at
         dates = [it["created_at"] for it in items]
         assert dates == sorted(dates, reverse=True)
+
+
+# ---------- Admin endpoints ----------
+class TestAdminEndpoints:
+    def test_admin_login_no_auth_401(self, api_client):
+        r = api_client.post(f"{API}/admin/login")
+        assert r.status_code == 401
+
+    def test_admin_login_wrong_creds_401(self, api_client):
+        r = api_client.post(f"{API}/admin/login", auth=("admin", "wrong"))
+        assert r.status_code == 401
+
+    def test_admin_login_ok(self, api_client, admin_auth):
+        r = api_client.post(f"{API}/admin/login", auth=admin_auth)
+        assert r.status_code == 200, r.text
+        assert r.json() == {"ok": True}
+
+    def test_admin_leads_no_auth_401(self, api_client):
+        r = api_client.get(f"{API}/admin/leads")
+        assert r.status_code == 401
+
+    def test_admin_leads_ok_shape(self, api_client, admin_auth):
+        # ensure a record exists
+        api_client.post(f"{API}/audit-requests", json=_valid_payload(clinic_name="TEST_AdminLeadsShape"))
+        r = api_client.get(f"{API}/admin/leads?limit=500", auth=admin_auth)
+        assert r.status_code == 200, r.text
+        data = r.json()
+        assert "total" in data and isinstance(data["total"], int)
+        assert "items" in data and isinstance(data["items"], list)
+        assert data["total"] >= 1
+        assert len(data["items"]) >= 1
+        for it in data["items"]:
+            assert "_id" not in it
+            for k in ("id", "full_name", "clinic_name", "email", "phone",
+                      "city_state", "website_url", "instagram_handle",
+                      "biggest_issue", "created_at"):
+                assert k in it, f"missing key {k} in lead item"

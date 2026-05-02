@@ -1,4 +1,6 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, Depends
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+import secrets
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -23,6 +25,25 @@ db = client[os.environ['DB_NAME']]
 
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
+
+# ---------- Admin basic auth ----------
+security = HTTPBasic()
+
+
+def require_admin(credentials: HTTPBasicCredentials = Depends(security)):
+    expected_user = os.environ.get("ADMIN_USERNAME", "admin")
+    expected_pass = os.environ.get("ADMIN_PASSWORD", "")
+    if not expected_pass:
+        raise HTTPException(status_code=503, detail="Admin access is not configured.")
+    u_ok = secrets.compare_digest(credentials.username.encode(), expected_user.encode())
+    p_ok = secrets.compare_digest(credentials.password.encode(), expected_pass.encode())
+    if not (u_ok and p_ok):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid credentials",
+            headers={"WWW-Authenticate": "Basic"},
+        )
+    return credentials.username
 
 # ---------- Models ----------
 
@@ -125,7 +146,7 @@ async def create_audit_request(payload: AuditRequestCreate):
 
 
 @api_router.get("/audit-requests", response_model=List[AuditRequest])
-async def list_audit_requests(limit: int = 100):
+async def list_audit_requests(limit: int = 100, _: str = Depends(require_admin)):
     items = await db.audit_requests.find({}, {"_id": 0}).sort("created_at", -1).to_list(min(limit, 500))
     for it in items:
         if isinstance(it.get("created_at"), str):
@@ -134,6 +155,18 @@ async def list_audit_requests(limit: int = 100):
             except Exception:  # noqa: BLE001
                 pass
     return items
+
+
+@api_router.get("/admin/leads")
+async def admin_list_leads(limit: int = 200, _: str = Depends(require_admin)):
+    items = await db.audit_requests.find({}, {"_id": 0}).sort("created_at", -1).to_list(min(limit, 1000))
+    total = await db.audit_requests.count_documents({})
+    return {"total": total, "items": items}
+
+
+@api_router.post("/admin/login")
+async def admin_login(_: str = Depends(require_admin)):
+    return {"ok": True}
 
 
 @api_router.post("/status", response_model=StatusCheck)
