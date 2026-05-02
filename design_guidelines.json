@@ -1,0 +1,141 @@
+{
+  "theme": "Light",
+  "archetype": "Organic & Earthy / Luxury Hybrid",
+  "brand_vibe": "Premium, calm, medical-luxury, trustworthy. Not a hype agency page. Professional healthcare + SaaS.",
+  "colors": {
+    "background": {
+      "primary": "#FFFFFF",
+      "secondary": "#FAF9F6",
+      "tertiary": "#F5F2EA"
+    },
+    "text": {
+      "primary": "#1A1A1A",
+      "secondary": "#4A4A4A",
+      "tertiary": "#888888",
+      "inverse": "#FFFFFF"
+    },
+    "accent": {
+      "champagne_gold": "#D4AF37",
+      "champagne_light": "#EEDEA8",
+      "champagne_dark": "#B8962E"
+    },
+    "surface": {
+      "card": "#FFFFFF",
+      "card_hover": "#FAF9F6",
+      "glass": "rgba(255, 255, 255, 0.8)"
+    },
+    "status": {
+      "success": "#2D6A4F",
+      "error": "#9B2226"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Outfit', sans-serif",
+      "body": "'DM Sans', sans-serif"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-6xl tracking-tight leading-[1.1]",
+      "h2": "text-4xl md:text-5xl tracking-tight",
+      "h3": "text-2xl md:text-3xl",
+      "h4": "text-xl",
+      "body": "text-base md:text-lg text-[#4A4A4A] leading-relaxed",
+      "small": "text-sm uppercase tracking-wider text-[#888888]"
+    }
+  },
+  "spacing_and_layout": {
+    "section_padding": "py-24 md:py-32",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "card_padding": "p-8 md:p-10",
+    "border_radius": "rounded-3xl",
+    "gap": "gap-8 md:gap-12"
+  },
+  "surfaces_and_shadows": {
+    "card": "bg-white border border-[#EEDEA8]/30 shadow-[0_8px_30px_rgba(0,0,0,0.04)]",
+    "glass": "backdrop-blur-xl bg-white/80 border border-white/20 shadow-sm",
+    "input": "bg-white border border-gray-200 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] rounded-xl px-4 py-3"
+  },
+  "components": {
+    "button": {
+      "primary": "bg-[#1A1A1A] text-white hover:bg-[#333333] transition-colors rounded-full px-8 py-4 font-medium text-lg shadow-md",
+      "secondary": "bg-transparent text-[#1A1A1A] border border-[#D4AF37] hover:bg-[#FAF9F6] transition-colors rounded-full px-8 py-4 font-medium",
+      "accent": "bg-[#D4AF37] text-white hover:bg-[#B8962E] transition-colors rounded-full px-8 py-4 font-medium shadow-md"
+    },
+    "sticky_mobile_cta": "fixed bottom-4 left-4 right-4 z-50 md:hidden bg-[#1A1A1A] text-white text-center py-4 rounded-2xl shadow-2xl font-medium",
+    "icons": "lucide-react, stroke-width 1.5. Use #D4AF37 for icon colors."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://images.unsplash.com/photo-1759262151080-e05ba1c6294f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwyfHxtZWRpY2FsJTIwYWVzdGhldGljJTIwY2xpbmljJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzc3NzA1MDk1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Premium medical aesthetic clinic interior, soft lighting, calm setting. Use with a subtle white/gradient overlay to ensure text readability."
+      },
+      {
+        "category": "process_step_1",
+        "url": "https://images.unsplash.com/photo-1758691461973-553db5285280?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwyfHxkb2N0b3IlMjB1c2luZyUyMHRhYmxldCUyMGNsaW5pY3xlbnwwfHx8fDE3Nzc3MDUwOTh8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional clinic setting showing CRM setup or consultation."
+      }
+    ]
+  },
+  "sections_breakdown": {
+    "Header": {
+      "layout": "Sticky glassmorphism header, Logo left, simple nav center, primary CTA right. Hide nav on mobile, keep logo and CTA."
+    },
+    "Hero": {
+      "layout": "Two-column on desktop. Left: H1 ('Turn More Med Spa Inquiries Into Booked Consultations'), subtitle, primary CTA ('Get Free Booking Leak Audit'). Right: Custom UI HTML overlay simulating a dashboard workflow (New Lead → Follow-Up → Booked Consultation → Reactivation) floating over the hero_background image.",
+      "background": "bg-[#FAF9F6] with hero image on the right side masked/blended."
+    },
+    "Trust_Strip": {
+      "layout": "Full width, bg-[#1A1A1A] text-white py-6 flex justify-center gap-8 md:gap-16 flex-wrap text-sm md:text-base font-medium tracking-wider.",
+      "content": "CRM Setup • SMS Follow-Up • Missed Call Recovery • Lead Reactivation • Booking Tracking"
+    },
+    "Problem": {
+      "layout": "Grid of 6 cards. Soft beige background section. Heading centered.",
+      "cards": "6 cards. Missed IG messages, slow form follow-up, overloaded front desk, missed calls, no reactivation, no tracking.",
+      "styling": "White cards, soft borders, red/muted icons to indicate pain points."
+    },
+    "Solution": {
+      "layout": "Grid of 8 cards. White background section.",
+      "cards": "CRM Pipeline, Missed-Call Text-Back, SMS/Email Follow-Up, Booking Page, Reminders, No-Show Recovery, Reactivation, Tracking Dashboard.",
+      "styling": "Premium cards, Champagne Gold icons, high padding, hover lift."
+    },
+    "Process": {
+      "layout": "3 vertical steps or horizontal flex. Soft beige section. Step 1, 2, 3.",
+      "styling": "Use connecting lines if possible. Large numbers in Champagne Gold. Clean typography."
+    },
+    "Who_This_Is_For": {
+      "layout": "Two equal columns. Left: Who this is for (green/gold checks). Right: Who this is not for (muted/grey crosses).",
+      "styling": "High contrast between the two sides. Clean list items."
+    },
+    "Free_Audit_Form": {
+      "layout": "Centered narrow container (max-w-2xl) on a soft beige background.",
+      "fields": "Full Name, Clinic Name, Website URL, Instagram, Email, Phone, City/State, Biggest Issue (Dropdown: e.g., 'Missed Calls', 'Slow Follow-up', 'No-shows', 'Other'), Estimated Monthly Leads (optional).",
+      "styling": "Shadcn Form, rounded-xl inputs, large Primary CTA button 'Submit for Free Audit'.",
+      "note": "Include a small compliance note below the button: 'We respect your privacy. No spam. No fake guarantees.'"
+    },
+    "Calendar_Embed": {
+      "layout": "Centered placeholder div mimicking a Calendly embed. Soft gray background.",
+      "text": "Calendar Embed Placeholder (e.g. Calendly)"
+    },
+    "FAQ": {
+      "layout": "Centered narrow container. Shadcn Accordion. 6 realistic med spa SaaS/agency FAQs.",
+      "styling": "Clean lines, no borders on sides, just bottom borders per item. Gold chevron icons."
+    },
+    "Footer": {
+      "layout": "Dark footer. bg-[#1A1A1A] text-[#888888].",
+      "content": "Logo/Name, brief mission statement, links, copyright."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the color palette. No neon, no default blue, no purple.",
+    "Use 'Outfit' for headings and 'DM Sans' for body text. Install these via Google Fonts.",
+    "Hero Section right side: Build a floating UI overlay using HTML/Tailwind over the provided med-spa photo. It should look like a sleek dashboard card showing the lead pipeline.",
+    "Use Lucide-React icons extensively for feature lists, problems, and solutions. Color them Champagne Gold (#D4AF37).",
+    "All cards must have `rounded-3xl` and generous padding (`p-8`).",
+    "Implement the sticky mobile CTA specifically for screens under md breakpoint. It should anchor to the bottom of the viewport.",
+    "NO fake testimonials or case studies. Keep the tone professional, calm, and healthcare-focused.",
+    "Ensure the Form section has all required fields using Shadcn UI Form, Input, Select primitives.",
+    "Add `data-testid` to all interactive elements (buttons, form fields, accordion triggers)."
+  ]
+}
