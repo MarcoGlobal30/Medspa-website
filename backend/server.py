@@ -15,6 +15,8 @@ from datetime import datetime, timezone
 
 import httpx
 
+from emailer import send_lead_email
+
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
@@ -138,6 +140,22 @@ async def create_audit_request(payload: AuditRequestCreate):
         "source": "medspabookings.co/landing",
     }))
 
+    # Fire-and-forget email notification via Resend (non-blocking)
+    lead_for_email = {
+        "id": record.id,
+        "full_name": record.full_name,
+        "clinic_name": record.clinic_name,
+        "website_url": record.website_url,
+        "instagram_handle": record.instagram_handle,
+        "email": record.email,
+        "phone": record.phone,
+        "city_state": record.city_state,
+        "biggest_issue": record.biggest_issue,
+        "estimated_monthly_leads": record.estimated_monthly_leads,
+        "created_at": record.created_at,
+    }
+    asyncio.create_task(asyncio.to_thread(send_lead_email, lead_for_email))
+
     logging.getLogger(__name__).info(
         "New audit request stored id=%s clinic=%s email=%s -> notify %s",
         record.id, record.clinic_name, record.email, os.environ.get("ADMIN_EMAIL", "(unset)"),
@@ -167,6 +185,28 @@ async def admin_list_leads(limit: int = 200, _: str = Depends(require_admin)):
 @api_router.post("/admin/login")
 async def admin_login(_: str = Depends(require_admin)):
     return {"ok": True}
+
+
+@api_router.post("/admin/test-email")
+async def admin_test_email(_: str = Depends(require_admin)):
+    """Trigger a sample lead email so the operator can verify Resend wiring + DNS."""
+    sample = {
+        "id": "test-" + uuid.uuid4().hex[:8],
+        "full_name": "Test Lead",
+        "clinic_name": "Verification Clinic",
+        "website_url": "https://medspabookings.co",
+        "instagram_handle": "@medspabookings",
+        "email": os.environ.get("ADMIN_EMAIL", "admin@medspabookings.co"),
+        "phone": "+1 (555) 010-0100",
+        "city_state": "Miami, FL",
+        "biggest_issue": "Missed calls",
+        "estimated_monthly_leads": "50 – 100",
+        "created_at": datetime.now(timezone.utc),
+    }
+    email_id = await asyncio.to_thread(send_lead_email, sample)
+    if not email_id:
+        raise HTTPException(status_code=502, detail="Email send failed — check backend logs / RESEND_API_KEY / domain verification.")
+    return {"ok": True, "email_id": email_id, "to": os.environ.get("ADMIN_EMAIL")}
 
 
 @api_router.post("/status", response_model=StatusCheck)
