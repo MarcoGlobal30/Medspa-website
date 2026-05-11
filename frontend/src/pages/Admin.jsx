@@ -256,12 +256,21 @@ function Dashboard({ auth, onLogout }) {
           <div className="text-xs md:text-sm bg-white border border-[#eedea8] rounded-2xl px-4 py-3 flex items-start gap-2 max-w-lg">
             <AlertTriangle className="h-4 w-4 mt-0.5 text-[#d4af37] shrink-0" />
             <p className="text-[#4a4a4a] leading-relaxed">
-              Email notifications are <strong>not wired yet</strong>. All
-              submissions are stored in the database and visible here. Export
-              to CSV or hook a provider to start emailing{" "}
+              Email notifications are wired via <strong>Resend</strong> and
+              fire to{" "}
               <code className="bg-[#faf9f6] px-1 py-0.5 rounded text-[#1a1a1a]">
                 admin@medspabookings.co
-              </code>
+              </code>{" "}
+              on every submission. If emails don't arrive yet, verify your
+              sending domain at{" "}
+              <a
+                href="https://resend.com/domains"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#1a1a1a] underline hover:text-[#d4af37]"
+              >
+                resend.com/domains
+              </a>
               .
             </p>
           </div>
