@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Sparkles, Menu, X } from "lucide-react";
+import { Sparkles, Menu, X, Instagram } from "lucide-react";
 import { scrollToAuditForm } from "@/lib/scroll";
 
 export default function Header() {
@@ -52,7 +52,17 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center gap-2">
+          <a
+            href="https://www.instagram.com/medspabookings.co_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MedSpaBookings on Instagram"
+            className="h-9 w-9 flex items-center justify-center rounded-full border border-[#1a1a1a]/10 hover:border-[#d4af37] hover:bg-[#faf9f6] transition-colors text-[#1a1a1a]"
+            data-testid="header-instagram"
+          >
+            <Instagram className="h-4 w-4" />
+          </a>
           <button
             onClick={scrollToAuditForm}
             className="btn-primary text-sm py-2.5 px-5"

@@ -1,4 +1,4 @@
-import { Sparkles, Mail, Globe } from "lucide-react";
+import { Sparkles, Mail, Globe, Instagram } from "lucide-react";
 import { scrollToAuditForm } from "@/lib/scroll";
 
 export default function Footer() {
@@ -60,6 +60,18 @@ export default function Footer() {
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-[#d4af37]" />
                 <a href="mailto:admin@medspabookings.co" className="hover:text-white">admin@medspabookings.co</a>
+              </li>
+              <li className="flex items-center gap-2">
+                <Instagram className="h-4 w-4 text-[#d4af37]" />
+                <a
+                  href="https://www.instagram.com/medspabookings.co_/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white"
+                  data-testid="footer-instagram"
+                >
+                  @medspabookings.co_
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <Globe className="h-4 w-4 text-[#d4af37]" />
