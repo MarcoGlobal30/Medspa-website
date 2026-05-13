@@ -19,7 +19,26 @@ const API = `${BACKEND_URL}/api`;
 
 const STORAGE_KEY = "msb_admin_basic";
 
+// Inject a `<meta name="robots" content="noindex,nofollow,noarchive">` while
+// the admin route is mounted. This keeps the /admin page out of search
+// engines even though the server-side robots.txt also disallows it.
+function useNoIndex() {
+  useEffect(() => {
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex,nofollow,noarchive,nosnippet";
+    document.head.appendChild(meta);
+    const prevTitle = document.title;
+    document.title = "Admin — MedSpaBookings.co";
+    return () => {
+      document.head.removeChild(meta);
+      document.title = prevTitle;
+    };
+  }, []);
+}
+
 export default function Admin() {
+  useNoIndex();
   const [auth, setAuth] = useState(() => sessionStorage.getItem(STORAGE_KEY) || "");
   const [user, setUser] = useState("admin");
   const [pw, setPw] = useState("");
