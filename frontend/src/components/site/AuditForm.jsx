@@ -132,11 +132,14 @@ export default function AuditForm() {
               clinic’s booking flow and contact you shortly.
             </p>
             <a
-              href="#calendar"
+              href={process.env.REACT_APP_CALENDLY_URL || "#calendar"}
+              target={process.env.REACT_APP_CALENDLY_URL ? "_blank" : undefined}
+              rel={process.env.REACT_APP_CALENDLY_URL ? "noopener noreferrer" : undefined}
+              onClick={() => trackEvent("audit_call_booking_click", { source: "post_submit" })}
               className="btn-gold mt-8 inline-flex"
               data-testid="post-submit-book-call-cta"
             >
-              Book Your 15-Minute Booking Leak Audit
+              Book My 15-Minute Audit
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
