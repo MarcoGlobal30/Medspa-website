@@ -1,12 +1,73 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles, Mail, Phone, Instagram, MapPin, ArrowLeft } from "lucide-react";
+import { Sparkles, Mail, Phone, Instagram, Facebook, MapPin, ArrowLeft } from "lucide-react";
 import DualCTA from "@/components/site/DualCTA";
+import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import Footer from "@/components/site/Footer";
+import { trackEvent } from "@/lib/scroll";
 
 const BRAND_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "admin@medspabookings.co";
 const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
-const INSTAGRAM_URL = "https://www.instagram.com/medspabookings.co_/";
+const WHATSAPP_URL =
+  process.env.REACT_APP_WHATSAPP_URL || "https://wa.me/message/WGN4LL3M223YM1";
+const INSTAGRAM_URL =
+  process.env.REACT_APP_INSTAGRAM_URL ||
+  "https://www.instagram.com/medspabookings.co_";
+const FACEBOOK_URL =
+  process.env.REACT_APP_FACEBOOK_URL ||
+  "https://www.facebook.com/share/18eQnoUs82/";
+
+const CHANNELS = [
+  {
+    key: "whatsapp",
+    label: "WhatsApp",
+    value: "Message us on WhatsApp",
+    href: WHATSAPP_URL,
+    external: true,
+    accent: "#25D366",
+    icon: (cls) => <WhatsAppIcon className={cls} />,
+    testid: "contact-card-whatsapp",
+    badge: "Fastest reply",
+  },
+  {
+    key: "email",
+    label: "Email",
+    value: BRAND_EMAIL,
+    href: `mailto:${BRAND_EMAIL}`,
+    accent: "#d4af37",
+    icon: (cls) => <Mail className={cls} />,
+    testid: "contact-card-email",
+  },
+  {
+    key: "phone",
+    label: "Phone (U.S.)",
+    value: BRAND_PHONE,
+    href: `tel:${BRAND_PHONE.replace(/\s/g, "")}`,
+    accent: "#d4af37",
+    icon: (cls) => <Phone className={cls} />,
+    testid: "contact-card-phone",
+  },
+  {
+    key: "instagram",
+    label: "Instagram",
+    value: "@medspabookings.co_",
+    href: INSTAGRAM_URL,
+    external: true,
+    accent: "#E4405F",
+    icon: (cls) => <Instagram className={cls} />,
+    testid: "contact-card-instagram",
+  },
+  {
+    key: "facebook",
+    label: "Facebook",
+    value: "MedSpaBookings.co",
+    href: FACEBOOK_URL,
+    external: true,
+    accent: "#1877F2",
+    icon: (cls) => <Facebook className={cls} />,
+    testid: "contact-card-facebook",
+  },
+];
 
 export default function Contact() {
   useEffect(() => {
@@ -33,46 +94,58 @@ export default function Contact() {
       </header>
 
       <section className="flex-1 py-16 md:py-24 bg-[#faf9f6]">
-        <div className="msb-container max-w-5xl">
+        <div className="msb-container max-w-6xl">
           <div className="text-center max-w-3xl mx-auto">
             <div className="msb-eyebrow">Contact</div>
             <h1 className="font-[Outfit] text-4xl md:text-5xl font-semibold tracking-tight text-[#0f2540] mt-3 leading-[1.1]">
               Let's review your booking flow.
             </h1>
             <p className="msb-body mt-5">
-              Book a free 15-minute strategy call or message us directly. We
-              reply within one business day.
+              Book a free 15-minute strategy call or reach us directly on any
+              channel below. WhatsApp is the fastest way to get a same-day reply.
             </p>
             <div className="mt-9 flex justify-center">
               <DualCTA source="contact_page" align="center" size="lg" />
             </div>
           </div>
 
-          <div className="mt-16 grid md:grid-cols-3 gap-5">
-            <ContactCard
-              icon={<Mail className="h-5 w-5" />}
-              label="Email"
-              value={BRAND_EMAIL}
-              href={`mailto:${BRAND_EMAIL}`}
-              testid="contact-page-email"
-            />
-            <ContactCard
-              icon={<Phone className="h-5 w-5" />}
-              label="Phone (U.S.)"
-              value={BRAND_PHONE}
-              href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}
-              testid="contact-page-phone"
-            />
-            <ContactCard
-              icon={<Instagram className="h-5 w-5" />}
-              label="Instagram"
-              value="@medspabookings.co_"
-              href={INSTAGRAM_URL}
-              external
-              testid="contact-page-instagram"
-            />
+          {/* 5-card channel grid */}
+          <div
+            className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5"
+            data-testid="contact-channels-grid"
+          >
+            {CHANNELS.map((c) => (
+              <a
+                key={c.key}
+                href={c.href}
+                target={c.external ? "_blank" : undefined}
+                rel={c.external ? "noopener noreferrer" : undefined}
+                onClick={() => trackEvent("contact_channel_click", { channel: c.key })}
+                className="group relative block bg-white border border-[#eedea8]/50 rounded-3xl p-6 lg:p-7 hover:border-[#d4af37] hover:-translate-y-1 transition-all duration-200 shadow-[0_8px_30px_rgba(15,37,64,0.04)]"
+                data-testid={c.testid}
+              >
+                {c.badge && (
+                  <span className="absolute -top-2.5 right-5 text-[10px] uppercase tracking-wider bg-[#25D366] text-white px-2 py-1 rounded-full font-medium">
+                    {c.badge}
+                  </span>
+                )}
+                <div
+                  className="h-11 w-11 rounded-xl flex items-center justify-center mb-5"
+                  style={{ background: `${c.accent}15`, color: c.accent }}
+                >
+                  {c.icon("h-5 w-5")}
+                </div>
+                <div className="text-xs uppercase tracking-[0.16em] text-[#888] font-medium">
+                  {c.label}
+                </div>
+                <div className="font-[Outfit] text-base font-semibold text-[#0f2540] mt-1 break-words leading-tight group-hover:text-[#d4af37] transition-colors">
+                  {c.value}
+                </div>
+              </a>
+            ))}
           </div>
 
+          {/* Marco Globals + service area */}
           <div className="mt-16 bg-white border border-[#eedea8]/50 rounded-3xl p-8 md:p-10">
             <div className="grid md:grid-cols-2 gap-6 items-start">
               <div>
@@ -102,19 +175,3 @@ export default function Contact() {
     </main>
   );
 }
-
-const ContactCard = ({ icon, label, value, href, external, testid }) => (
-  <a
-    href={href}
-    target={external ? "_blank" : undefined}
-    rel={external ? "noopener noreferrer" : undefined}
-    className="block bg-white border border-[#eedea8]/50 rounded-3xl p-7 hover:border-[#d4af37] hover:-translate-y-1 transition-all duration-200"
-    data-testid={testid}
-  >
-    <div className="h-11 w-11 rounded-xl bg-[#faf9f6] border border-[#eedea8]/60 flex items-center justify-center text-[#d4af37]">
-      {icon}
-    </div>
-    <div className="msb-eyebrow text-[#888] mt-5">{label}</div>
-    <div className="font-[Outfit] text-lg font-semibold text-[#0f2540] mt-1 break-all">{value}</div>
-  </a>
-);

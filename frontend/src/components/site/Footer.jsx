@@ -1,13 +1,18 @@
 import { Link } from "react-router-dom";
-import { Sparkles, Mail, Phone, Instagram, MapPin } from "lucide-react";
+import { Sparkles, Mail, Phone, Instagram, MapPin, Facebook } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
 const FOOTER_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "admin@medspabookings.co";
-const INSTAGRAM_URL = "https://www.instagram.com/medspabookings.co_/";
+const INSTAGRAM_URL =
+  process.env.REACT_APP_INSTAGRAM_URL ||
+  "https://www.instagram.com/medspabookings.co_";
+const FACEBOOK_URL =
+  process.env.REACT_APP_FACEBOOK_URL ||
+  "https://www.facebook.com/share/18eQnoUs82/";
 const WHATSAPP_URL =
   process.env.REACT_APP_WHATSAPP_URL ||
-  "https://wa.me/16623445067?text=Hi%20MedSpaBookings%2C%20I%20want%20a%20free%20booking%20leak%20audit.";
+  "https://wa.me/message/WGN4LL3M223YM1";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -91,6 +96,18 @@ export default function Footer() {
                   data-testid="footer-instagram"
                 >
                   @medspabookings.co_
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <Facebook className="h-4 w-4 text-[#d4af37]" />
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white"
+                  data-testid="footer-facebook"
+                >
+                  MedSpaBookings.co on Facebook
                 </a>
               </li>
               <li className="flex items-center gap-2">

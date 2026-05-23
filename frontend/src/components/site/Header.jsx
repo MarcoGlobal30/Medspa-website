@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Sparkles, Menu, X, Instagram, Phone } from "lucide-react";
+import { Sparkles, Menu, X, Instagram, Phone, Facebook } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { trackEvent } from "@/lib/scroll";
 
@@ -8,10 +8,15 @@ const CALENDLY_URL =
   process.env.REACT_APP_CALENDLY_URL ||
   "https://calendly.com/admin-medspabookings/15min";
 const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
-const INSTAGRAM_URL = "https://www.instagram.com/medspabookings.co_/";
+const INSTAGRAM_URL =
+  process.env.REACT_APP_INSTAGRAM_URL ||
+  "https://www.instagram.com/medspabookings.co_";
+const FACEBOOK_URL =
+  process.env.REACT_APP_FACEBOOK_URL ||
+  "https://www.facebook.com/share/18eQnoUs82/";
 const WHATSAPP_URL =
   process.env.REACT_APP_WHATSAPP_URL ||
-  "https://wa.me/16623445067?text=Hi%20MedSpaBookings%2C%20I%20want%20a%20free%20booking%20leak%20audit.";
+  "https://wa.me/message/WGN4LL3M223YM1";
 
 const NAV = [
   { label: "Home", href: "/", anchor: null },
@@ -94,6 +99,16 @@ export default function Header() {
             <Instagram className="h-4 w-4" />
           </a>
           <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MedSpa Bookings on Facebook"
+            className="hidden xl:flex h-9 w-9 items-center justify-center rounded-full border border-[#0f2540]/10 hover:border-[#1877F2] hover:bg-[#1877F2]/8 transition-colors text-[#0f2540] hover:text-[#1877F2]"
+            data-testid="header-facebook"
+          >
+            <Facebook className="h-4 w-4" />
+          </a>
+          <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -149,19 +164,29 @@ export default function Header() {
             >
               Book Free Strategy Call
             </a>
-            <div className="mt-2 flex items-center justify-between text-sm text-[#4a4a4a]">
-              <a href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`} className="flex items-center gap-1.5">
-                <Phone className="h-3.5 w-3.5" />
-                {BRAND_PHONE}
+            <div className="mt-2 grid grid-cols-3 gap-2 text-sm">
+              <a
+                href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#faf9f6] border border-[#eedea8]/40 text-[#0f2540]"
+              >
+                <Phone className="h-3.5 w-3.5" /> Call
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("whatsapp_click", { source: "mobile_nav" })}
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#25D366]/10 border border-[#25D366]/20 text-[#128C7E]"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp
               </a>
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5"
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#faf9f6] border border-[#eedea8]/40 text-[#0f2540]"
               >
-                <Instagram className="h-3.5 w-3.5" />
-                Instagram
+                <Instagram className="h-3.5 w-3.5" /> IG
               </a>
             </div>
           </div>
