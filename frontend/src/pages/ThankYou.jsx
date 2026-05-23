@@ -2,11 +2,15 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { CheckCircle2, CalendarDays, Sparkles, ArrowRight, Mail, Phone } from "lucide-react";
 import DualCTA from "@/components/site/DualCTA";
+import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import Footer from "@/components/site/Footer";
 import { trackEvent } from "@/lib/scroll";
 
 const BRAND_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "admin@medspabookings.co";
 const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
+const WHATSAPP_URL =
+  process.env.REACT_APP_WHATSAPP_URL ||
+  "https://wa.me/16623445067?text=Hi%20MedSpaBookings%2C%20I%20want%20a%20free%20booking%20leak%20audit.";
 
 export default function ThankYou() {
   const location = useLocation();
@@ -69,6 +73,32 @@ export default function ThankYou() {
               <a href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`} className="flex items-center gap-2 text-[#0f2540] text-sm">
                 <Phone className="h-4 w-4 text-[#d4af37]" />
                 {BRAND_PHONE}
+              </a>
+            </div>
+
+            {/* WhatsApp alternative */}
+            <div className="mt-8 max-w-md mx-auto bg-white border border-[#eedea8]/60 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-4">
+              <div className="h-10 w-10 rounded-xl bg-[#25D366]/10 flex items-center justify-center text-[#128C7E] flex-shrink-0">
+                <WhatsAppIcon className="h-5 w-5" />
+              </div>
+              <div className="text-left flex-1">
+                <div className="font-[Outfit] text-base font-semibold text-[#0f2540]">
+                  Prefer WhatsApp? Message us here.
+                </div>
+                <div className="text-xs text-[#888] mt-1">
+                  Reply directly to our U.S. line.
+                </div>
+              </div>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("whatsapp_click", { source: "thank_you" })}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white text-sm font-medium px-5 py-2.5 hover:bg-[#128C7E] transition-colors whitespace-nowrap"
+                data-testid="thank-you-whatsapp-cta"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                Message on WhatsApp
               </a>
             </div>
 

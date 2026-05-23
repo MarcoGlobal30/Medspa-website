@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Sparkles, Menu, X, Instagram, Phone } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { trackEvent } from "@/lib/scroll";
 
 const CALENDLY_URL =
@@ -8,6 +9,9 @@ const CALENDLY_URL =
   "https://calendly.com/admin-medspabookings/15min";
 const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
 const INSTAGRAM_URL = "https://www.instagram.com/medspabookings.co_/";
+const WHATSAPP_URL =
+  process.env.REACT_APP_WHATSAPP_URL ||
+  "https://wa.me/16623445067?text=Hi%20MedSpaBookings%2C%20I%20want%20a%20free%20booking%20leak%20audit.";
 
 const NAV = [
   { label: "Home", href: "/", anchor: null },
@@ -88,6 +92,17 @@ export default function Header() {
             data-testid="header-instagram"
           >
             <Instagram className="h-4 w-4" />
+          </a>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Message MedSpa Bookings on WhatsApp"
+            onClick={() => trackEvent("whatsapp_click", { source: "header" })}
+            className="h-9 w-9 flex items-center justify-center rounded-full border border-[#0f2540]/10 hover:border-[#25D366] hover:bg-[#25D366]/8 transition-colors text-[#0f2540] hover:text-[#128C7E]"
+            data-testid="header-whatsapp"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
           </a>
           <a
             href={CALENDLY_URL}
