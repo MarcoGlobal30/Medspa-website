@@ -8,27 +8,23 @@ import {
 const FAQS = [
   {
     q: "Do you run ads?",
-    a: "We can support paid ad funnels, but our core focus is fixing lead capture, follow-up, booking, and reactivation first. Ads work better when the system behind them is solid.",
+    a: "We can support ad campaigns, but the core system focuses on capture, follow-up, CRM, and appointment conversion. Ads perform better when the system behind them is solid.",
   },
   {
     q: "Is this only for med spas?",
-    a: "Yes. This system is built for med spas, aesthetic clinics, injectables, laser, facial, body contouring, and wellness practices.",
+    a: "It is built mainly for med spas, aesthetic clinics, injectors, laser clinics, wellness clinics, and cosmetic providers.",
   },
   {
-    q: "Do you guarantee appointments or revenue?",
-    a: "No. We do not guarantee appointments, revenue, or medical outcomes. We install systems designed to improve follow-up, tracking, lead recovery, and booking operations.",
+    q: "How fast can the system be launched?",
+    a: "Most core systems can be structured quickly once assets, offers, and booking requirements are clear. We typically work to a 14-day launch roadmap, adjusted to clinic complexity.",
   },
   {
-    q: "What platforms do you use?",
-    a: "We can build with CRM tools, booking calendars, website forms, SMS/email follow-up, and automation workflows depending on the clinic’s needs.",
+    q: "Do you guarantee bookings?",
+    a: "No responsible company should guarantee exact bookings without knowing traffic, offer, location, and clinic quality. We build and optimize the system designed to improve conversion — and we're transparent about the levers.",
   },
   {
-    q: "What happens during the free audit?",
-    a: "We review your website, Instagram, booking flow, lead capture, follow-up process, and missed-opportunity points. Then we show what can be improved.",
-  },
-  {
-    q: "How long does setup take?",
-    a: "Most basic systems can be planned quickly, but timeline depends on the clinic’s current tools, lead sources, and automation needs.",
+    q: "What happens on the free strategy call?",
+    a: "We review your current booking process, identify leaks, and show what system would fit your clinic. No pressure, no scripted pitch — just a clear look at what's working and what's leaking.",
   },
 ];
 
@@ -38,7 +34,7 @@ export default function FAQ() {
       <div className="msb-container">
         <div className="max-w-3xl mx-auto text-center">
           <div className="msb-eyebrow">Frequently asked</div>
-          <h2 className="msb-h2 mt-3">Straight answers, no fine print.</h2>
+          <h2 className="msb-h2 mt-3 text-[#0f2540]">Straight answers, no fine print.</h2>
         </div>
 
         <div className="mt-12 max-w-3xl mx-auto">
@@ -50,7 +46,10 @@ export default function FAQ() {
                 className="msb-card border-0 px-6 md:px-8"
                 data-testid={`faq-item-${i + 1}`}
               >
-                <AccordionTrigger className="text-left font-[Outfit] text-base md:text-lg font-semibold text-[#1a1a1a] py-5 hover:no-underline [&>svg]:text-[#d4af37]">
+                <AccordionTrigger
+                  className="text-left font-[Outfit] text-base md:text-lg font-semibold text-[#0f2540] py-5 hover:no-underline [&>svg]:text-[#d4af37]"
+                  data-testid={`faq-trigger-${i + 1}`}
+                >
                   {f.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-[#4a4a4a] text-[15px] leading-relaxed pb-5">

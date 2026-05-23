@@ -1,10 +1,27 @@
 import { useEffect, useState } from "react";
-import { Sparkles, Menu, X, Instagram } from "lucide-react";
-import { scrollToAuditForm } from "@/lib/scroll";
+import { Link, useLocation } from "react-router-dom";
+import { Sparkles, Menu, X, Instagram, Phone } from "lucide-react";
+import { trackEvent } from "@/lib/scroll";
+
+const CALENDLY_URL =
+  process.env.REACT_APP_CALENDLY_URL ||
+  "https://calendly.com/admin-medspabookings/15min";
+const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
+const INSTAGRAM_URL = "https://www.instagram.com/medspabookings.co_/";
+
+const NAV = [
+  { label: "Home", href: "/", anchor: null },
+  { label: "How It Works", href: "/#process", anchor: "process" },
+  { label: "Services", href: "/#solution", anchor: "solution" },
+  { label: "Results", href: "/#trust", anchor: "trust" },
+  { label: "FAQ", href: "/#faq", anchor: "faq" },
+  { label: "Contact", href: "/contact", anchor: null },
+];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -13,67 +30,79 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = [
-    { label: "Problem", href: "#problem" },
-    { label: "Solution", href: "#solution" },
-    { label: "Process", href: "#process" },
-    { label: "FAQ", href: "#faq" },
-  ];
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
+
+  const onCalendlyClick = () => {
+    trackEvent("strategy_call_click", { provider: "calendly", source: "header" });
+  };
 
   return (
     <header
       data-testid="site-header"
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "backdrop-blur-xl bg-white/80 border-b border-[#eedea8]/40 shadow-[0_4px_20px_rgba(0,0,0,0.04)]"
+          ? "backdrop-blur-xl bg-white/85 border-b border-[#eedea8]/40 shadow-[0_4px_20px_rgba(15,37,64,0.05)]"
           : "bg-transparent"
       }`}
     >
       <div className="msb-container flex items-center justify-between h-16 md:h-20">
-        <a href="#top" className="flex items-center gap-2" data-testid="logo-link">
-          <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-[#1a1a1a]">
+        <Link to="/" className="flex items-center gap-2.5" data-testid="logo-link">
+          <span className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-[#0f2540]">
             <Sparkles className="h-4 w-4 text-[#d4af37]" strokeWidth={2} />
           </span>
-          <span className="font-[Outfit] text-lg md:text-xl font-semibold tracking-tight">
+          <span className="font-[Outfit] text-lg md:text-xl font-semibold tracking-tight text-[#0f2540]">
             MedSpaBookings<span className="text-[#d4af37]">.co</span>
           </span>
-        </a>
+        </Link>
 
-        <nav className="hidden md:flex items-center gap-8" data-testid="primary-nav">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm text-[#4a4a4a] hover:text-[#1a1a1a] transition-colors"
-              data-testid={`nav-link-${l.label.toLowerCase()}`}
+        <nav className="hidden lg:flex items-center gap-7" data-testid="primary-nav">
+          {NAV.map((l) => (
+            <Link
+              key={l.label}
+              to={l.href}
+              className="text-sm text-[#4a4a4a] hover:text-[#0f2540] transition-colors"
+              data-testid={`nav-link-${l.label.toLowerCase().replace(/\s/g, "-")}`}
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="hidden md:flex items-center gap-2">
           <a
-            href="https://www.instagram.com/medspabookings.co_/"
+            href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}
+            className="hidden xl:inline-flex items-center gap-1.5 text-xs text-[#4a4a4a] hover:text-[#0f2540]"
+            data-testid="header-phone"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            {BRAND_PHONE}
+          </a>
+          <a
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="MedSpaBookings on Instagram"
-            className="h-9 w-9 flex items-center justify-center rounded-full border border-[#1a1a1a]/10 hover:border-[#d4af37] hover:bg-[#faf9f6] transition-colors text-[#1a1a1a]"
+            aria-label="MedSpa Bookings on Instagram"
+            className="h-9 w-9 flex items-center justify-center rounded-full border border-[#0f2540]/10 hover:border-[#d4af37] hover:bg-[#faf9f6] transition-colors text-[#0f2540]"
             data-testid="header-instagram"
           >
             <Instagram className="h-4 w-4" />
           </a>
-          <button
-            onClick={scrollToAuditForm}
-            className="btn-primary text-sm py-2.5 px-5"
+          <a
+            href={CALENDLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onCalendlyClick}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#0f2540] text-white text-sm py-2.5 px-5 font-medium hover:bg-[#1a3357] transition-colors"
             data-testid="header-cta-button"
           >
-            Get Free Audit
-          </button>
+            Book Free Strategy Call
+          </a>
         </div>
 
         <button
-          className="md:hidden p-2 rounded-lg hover:bg-[#faf9f6]"
+          className="lg:hidden p-2 rounded-lg hover:bg-[#faf9f6]"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
           data-testid="mobile-menu-toggle"
@@ -83,29 +112,43 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="md:hidden bg-white border-t border-[#eedea8]/40" data-testid="mobile-nav">
-          <div className="msb-container py-4 flex flex-col gap-3">
-            {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="text-[#1a1a1a] py-2"
-                onClick={() => setOpen(false)}
-                data-testid={`mobile-nav-${l.label.toLowerCase()}`}
+        <div className="lg:hidden bg-white border-t border-[#eedea8]/40" data-testid="mobile-nav">
+          <div className="msb-container py-5 flex flex-col gap-2">
+            {NAV.map((l) => (
+              <Link
+                key={l.label}
+                to={l.href}
+                className="text-[#0f2540] py-2.5 border-b border-[#eedea8]/30"
+                data-testid={`mobile-nav-${l.label.toLowerCase().replace(/\s/g, "-")}`}
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
-            <button
-              onClick={() => {
-                setOpen(false);
-                scrollToAuditForm();
-              }}
-              className="btn-primary mt-2"
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onCalendlyClick}
+              className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0f2540] text-white py-3 px-5 font-medium"
               data-testid="mobile-header-cta-button"
             >
-              Get Free Audit
-            </button>
+              Book Free Strategy Call
+            </a>
+            <div className="mt-2 flex items-center justify-between text-sm text-[#4a4a4a]">
+              <a href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`} className="flex items-center gap-1.5">
+                <Phone className="h-3.5 w-3.5" />
+                {BRAND_PHONE}
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5"
+              >
+                <Instagram className="h-3.5 w-3.5" />
+                Instagram
+              </a>
+            </div>
           </div>
         </div>
       )}

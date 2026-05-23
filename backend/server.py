@@ -53,11 +53,11 @@ class AuditRequestCreate(BaseModel):
     full_name: str = Field(..., min_length=1, max_length=120)
     clinic_name: str = Field(..., min_length=1, max_length=160)
     website_url: str = Field(..., min_length=1, max_length=300)
-    instagram_handle: str = Field(..., min_length=1, max_length=120)
+    instagram_handle: Optional[str] = Field(default=None, max_length=120)
     email: EmailStr
     phone: str = Field(..., min_length=4, max_length=40)
     city_state: str = Field(..., min_length=1, max_length=160)
-    biggest_issue: str = Field(..., min_length=1, max_length=120)
+    biggest_issue: str = Field(..., min_length=1, max_length=160)
     estimated_monthly_leads: Optional[str] = Field(default=None, max_length=60)
 
 
@@ -67,7 +67,7 @@ class AuditRequest(BaseModel):
     full_name: str
     clinic_name: str
     website_url: str
-    instagram_handle: str
+    instagram_handle: Optional[str] = None
     email: EmailStr
     phone: str
     city_state: str

@@ -7,7 +7,7 @@ BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "http://localhost:8001").rstr
 API = f"{BASE_URL}/api"
 
 ADMIN_USER = os.environ.get("ADMIN_USERNAME", "admin")
-ADMIN_PASS = os.environ.get("ADMIN_PASSWORD", "ChangeMe!MSB2025")
+ADMIN_PASS = os.environ.get("ADMIN_PASSWORD", "S6Mzm_S0KRS*To^LwB9NYT!q7dZq")
 
 
 @pytest.fixture
