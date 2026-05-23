@@ -103,7 +103,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="MedSpa Bookings on Facebook"
-            className="hidden xl:flex h-9 w-9 items-center justify-center rounded-full border border-[#0f2540]/10 hover:border-[#1877F2] hover:bg-[#1877F2]/8 transition-colors text-[#0f2540] hover:text-[#1877F2]"
+            className="h-9 w-9 flex items-center justify-center rounded-full border border-[#0f2540]/10 hover:border-[#1877F2] hover:bg-[#1877F2]/8 transition-colors text-[#0f2540] hover:text-[#1877F2]"
             data-testid="header-facebook"
           >
             <Facebook className="h-4 w-4" />
@@ -164,7 +164,7 @@ export default function Header() {
             >
               Book Free Strategy Call
             </a>
-            <div className="mt-2 grid grid-cols-3 gap-2 text-sm">
+            <div className="mt-2 grid grid-cols-4 gap-2 text-sm">
               <a
                 href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}
                 className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#faf9f6] border border-[#eedea8]/40 text-[#0f2540]"
@@ -187,6 +187,14 @@ export default function Header() {
                 className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#faf9f6] border border-[#eedea8]/40 text-[#0f2540]"
               >
                 <Instagram className="h-3.5 w-3.5" /> IG
+              </a>
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#1877F2]/8 border border-[#1877F2]/20 text-[#1877F2]"
+              >
+                <Facebook className="h-3.5 w-3.5" /> FB
               </a>
             </div>
           </div>
