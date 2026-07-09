@@ -51,28 +51,40 @@ def require_admin(credentials: HTTPBasicCredentials = Depends(security)):
 
 class AuditRequestCreate(BaseModel):
     full_name: str = Field(..., min_length=1, max_length=120)
+    first_name: Optional[str] = Field(default=None, max_length=80)
+    last_name: Optional[str] = Field(default=None, max_length=80)
     clinic_name: str = Field(..., min_length=1, max_length=160)
     website_url: str = Field(..., min_length=1, max_length=300)
-    instagram_handle: Optional[str] = Field(default=None, max_length=120)
+    instagram_handle: Optional[str] = Field(default=None, max_length=200)
     email: EmailStr
     phone: str = Field(..., min_length=4, max_length=40)
     city_state: str = Field(..., min_length=1, max_length=160)
+    city: Optional[str] = Field(default=None, max_length=80)
+    state: Optional[str] = Field(default=None, max_length=80)
     biggest_issue: str = Field(..., min_length=1, max_length=160)
     estimated_monthly_leads: Optional[str] = Field(default=None, max_length=60)
+    current_crm: Optional[str] = Field(default=None, max_length=120)
+    sms_consent: bool = Field(default=False)
 
 
 class AuditRequest(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     full_name: str
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
     clinic_name: str
     website_url: str
     instagram_handle: Optional[str] = None
     email: EmailStr
     phone: str
     city_state: str
+    city: Optional[str] = None
+    state: Optional[str] = None
     biggest_issue: str
     estimated_monthly_leads: Optional[str] = None
+    current_crm: Optional[str] = None
+    sms_consent: bool = False
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
@@ -128,16 +140,23 @@ async def create_audit_request(payload: AuditRequestCreate):
     asyncio.create_task(forward_to_ghl({
         "id": record.id,
         "full_name": record.full_name,
+        "first_name": record.first_name,
+        "last_name": record.last_name,
         "clinic_name": record.clinic_name,
         "website_url": record.website_url,
         "instagram_handle": record.instagram_handle,
         "email": record.email,
         "phone": record.phone,
         "city_state": record.city_state,
+        "city": record.city,
+        "state": record.state,
         "biggest_issue": record.biggest_issue,
         "estimated_monthly_leads": record.estimated_monthly_leads,
+        "current_crm": record.current_crm,
+        "sms_consent": record.sms_consent,
         "submitted_at": doc["created_at"],
         "source": "medspabookings.co/landing",
+        "form": "Free Med Spa Growth Audit",
     }))
 
     # Fire-and-forget email notification via Resend (non-blocking)
