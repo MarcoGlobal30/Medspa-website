@@ -1,16 +1,3 @@
-// Smoothly scroll to the audit form
-export const scrollToAuditForm = () => {
-  const el = document.getElementById("audit-form");
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
-    // focus the first input after the scroll has started
-    setTimeout(() => {
-      const firstInput = el.querySelector("input, select, textarea");
-      if (firstInput) firstInput.focus({ preventScroll: true });
-    }, 600);
-  }
-};
-
 // Tracking helper — placeholders activate when env IDs are set
 export const trackEvent = (name, payload = {}) => {
   try {

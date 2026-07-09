@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Sparkles, Menu, X, Instagram, Phone, Facebook } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { trackEvent } from "@/lib/scroll";
-import { openChatWidget } from "@/lib/chat";
+import { openLeadForm } from "@/lib/leadForm";
 
 const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
 const INSTAGRAM_URL =
@@ -41,9 +41,9 @@ export default function Header() {
     setOpen(false);
   }, [location.pathname]);
 
-  const onCalendlyClick = () => {
-    trackEvent("chat_widget_open", { via: "primary", source: "header" });
-    openChatWidget();
+  const onBookClick = () => {
+    trackEvent("cta_click", { source: "header", label: "Book Free Strategy Call" });
+    openLeadForm("header");
   };
 
   return (
@@ -120,7 +120,7 @@ export default function Header() {
           </a>
           <button
             type="button"
-            onClick={onCalendlyClick}
+            onClick={onBookClick}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#0f2540] text-white text-sm py-2.5 px-5 font-medium hover:bg-[#1a3357] transition-colors"
             data-testid="header-cta-button"
           >
@@ -153,7 +153,7 @@ export default function Header() {
             ))}
             <button
               type="button"
-              onClick={onCalendlyClick}
+              onClick={onBookClick}
               className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0f2540] text-white py-3 px-5 font-medium"
               data-testid="mobile-header-cta-button"
             >

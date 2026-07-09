@@ -13,7 +13,7 @@ export default function Privacy() {
 
       <h2>1. Information we collect</h2>
       <ul>
-        <li>Information you submit via the booking enquiry form: name, clinic name, email, phone, website / Instagram handle, city / state, monthly lead volume, and the booking problem you describe.</li>
+        <li>Information you submit via the strategy-call form: first name, last name, email, phone, clinic name, website, Instagram URL, city, state, main challenge, monthly lead volume, current CRM / booking system, and your SMS consent selection.</li>
         <li>Communication you send to <a href="mailto:admin@medspabookings.co">admin@medspabookings.co</a> or via our phone line.</li>
         <li>Standard web analytics (e.g., page views, device type, anonymised IP) if and when we activate Google Analytics, Meta Pixel, or Google Tag Manager. These IDs are stored as environment variables and are not active until the operator enables them.</li>
       </ul>
@@ -21,6 +21,7 @@ export default function Privacy() {
       <h2>2. How we use your information</h2>
       <ul>
         <li>To respond to your enquiry and schedule a strategy call.</li>
+        <li>If you opt in, to send you SMS text messages about your strategy call and our services. Message &amp; data rates may apply; message frequency varies. You can reply STOP at any time to opt out, or HELP for assistance. SMS consent is not a condition of purchase, and we do not share SMS opt-in data with third parties for marketing.</li>
         <li>To improve our service offering and website experience.</li>
         <li>To comply with applicable legal obligations.</li>
       </ul>
@@ -29,9 +30,9 @@ export default function Privacy() {
       <h2>3. Service providers</h2>
       <p>
         We use third-party services to operate our website and contact you,
-        including Resend (transactional email) and Calendly / Google Calendar
-        (appointment scheduling). These providers process information solely on
-        our behalf, under their own privacy policies.
+        including Resend (transactional email) and GoHighLevel / LeadConnector
+        (CRM, messaging, and appointment scheduling). These providers process
+        information solely on our behalf, under their own privacy policies.
       </p>
 
       <h2>4. Cookies and analytics</h2>

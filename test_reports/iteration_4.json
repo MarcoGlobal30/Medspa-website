@@ -1,0 +1,33 @@
+{
+  "summary": "Iteration 4 verified the new custom Lead Form Modal flow that replaces the Calendly/Google Calendar embeds. All 14 pytest backend tests pass (health, 12-field AuditRequest validation, sms_consent presence required as schema field, invalid email rejection, GHL graceful skip when GHL_WEBHOOK_URL is empty, optional-field omission, admin auth/leads/persisted lead visibility with new canonical fields, no _id leak). Full end-to-end Playwright flow: header-cta-button + all 3 dual-cta-primary-* (hero/offer/contact) open the same lead-form-modal, no 'Book via Google Calendar' button anywhere, LeadConnector chat widget script IS present globally (widget iframe visible in bottom right) but is NOT triggered by CTAs. The modal exposes every required data-testid (lead-first-name/last-name/email/phone/clinic-name/website/instagram/city/state/main-challenge/monthly-volume/current-crm + lead-sms-consent). Empty-required submit shows a validation toast; required-filled-but-no-sms-consent shows the 'Please agree to receive SMS' toast; fully-valid submission returns 201, navigates to /thank-you showing first name + clinic. Admin login with the credentials in test_credentials.md succeeds; new leads (TESTAda Lovelace / TEST_E2E_Clinic) appear as cards showing name, clinic, email, phone, city/state, main-challenge badge, admin-lead-sms-consent = 'SMS: Opted in', and CSV export is enabled. Legacy leads with the old schema render blank name/city as expected (acceptable per request).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "LeadFormModal", "issues": ["Radix a11y warning in console: DialogContent is missing DialogTitle/Description. Custom h2 is rendered but not as Radix DialogTitle, so screen-reader accessibility flag is triggered. Non-blocking, cosmetic fix: wrap the heading with DialogTitle (optionally VisuallyHidden) and add a DialogDescription or aria-describedby."]},
+      {"screen": "LeadFormModal Select (main_challenge / monthly_lead_volume)", "issues": ["Console warning: 'Select is changing from uncontrolled to controlled' — value goes from undefined -> string. Initialize the state with '' (already done) but pass value={data.main_challenge} (without || undefined) or ensure Radix Select is always controlled. Purely a warning, no functional impact."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "(Optional a11y) Add <DialogTitle> and <DialogDescription> (or VisuallyHidden equivalents) inside LeadFormModal's DialogContent to silence Radix a11y warnings.",
+    "(Optional) Silence Radix Select controlled/uncontrolled warning by always passing a string value (not undefined)."
+  ],
+  "critical_code_review_comments": [
+    "Backend AuditRequestCreate correctly makes sms_consent a required bool (Field(...)) — missing key returns 422. Note that sms_consent=False is still accepted by the backend; the SMS-consent gating is enforced purely on the frontend (validate() in LeadFormModal). If regulatory compliance requires the server to reject unconsented submissions, add a validator in AuditRequestCreate (currently by design).",
+    "forward_to_ghl reads GHL_WEBHOOK_URL at call-time and cleanly returns when empty (verified 201 responses). Fire-and-forget via asyncio.create_task keeps the API non-blocking.",
+    "Admin.jsx exportCsv writes the new canonical columns (first_name/last_name/city/state/main_challenge/monthly_lead_volume/current_crm/sms_consent) — good. Legacy rows will produce empty cells for those columns, expected.",
+    "MongoDB _id is properly excluded via {'_id': 0} projection in list_audit_requests and admin_list_leads — verified in test_new_lead_visible_in_admin_with_new_fields.",
+    "LeadFormModal uses process.env.REACT_APP_BACKEND_URL — no hardcoded URLs. All CTAs (Header, DualCTA, StickyMobileCTA) route through openLeadForm(source) window event — good decoupling.",
+    "AuditRequest model has extra='ignore' so any legacy fields still lingering in Mongo are dropped when list_audit_requests re-serializes. admin_list_leads returns the raw dict which is why the admin dashboard still shows old legacy documents (with empty new fields) — acceptable per request."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (14/14)", "frontend": "100% (all requested flows)"},
+  "test_credentials": "admin / S6Mzm_S0KRS*To^LwB9NYT!q7dZq (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "Created ~9 TEST_-prefixed audit_requests during the run (7 from pytest + 2 from Playwright: TESTJane Playwright / TEST Playwright Clinic and TESTAda Lovelace / TEST_E2E_Clinic). Admin now shows 34 leads. Safe to purge — all TEST_ prefixed.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iteration 4: Calendly/Google-Calendar embeds fully removed; every CTA now opens LeadFormModal via window event 'msb:open-lead-form'. LeadConnector widget still injected globally but NOT triggered by CTAs. Backend schema is the new 12-field canonical (first_name,last_name,email,phone,clinic_name,website,instagram_url,city,state,main_challenge,monthly_lead_volume,current_crm,sms_consent). Backend gracefully handles empty GHL_WEBHOOK_URL. RESEND_API_KEY may fail silently — POST still returns 201 (fire-and-forget). Only non-blocking items: Radix DialogTitle a11y warning + Select controlled/uncontrolled console warnings.",
+  "rca_of_the_issue": "N/A — no bugs found."
+}

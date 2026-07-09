@@ -51,9 +51,9 @@ export default function Terms() {
 
       <h2>6. Third-party services</h2>
       <p>
-        We rely on third-party providers (e.g., Resend, Calendly, Google) to
-        deliver parts of our service. Their availability and behaviour are
-        beyond our direct control.
+        We rely on third-party providers (e.g., Resend, GoHighLevel /
+        LeadConnector) to deliver parts of our service. Their availability and
+        behaviour are beyond our direct control.
       </p>
 
       <h2>7. Limitation of liability</h2>

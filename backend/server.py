@@ -50,39 +50,35 @@ def require_admin(credentials: HTTPBasicCredentials = Depends(security)):
 # ---------- Models ----------
 
 class AuditRequestCreate(BaseModel):
-    full_name: str = Field(..., min_length=1, max_length=120)
-    first_name: Optional[str] = Field(default=None, max_length=80)
-    last_name: Optional[str] = Field(default=None, max_length=80)
-    clinic_name: str = Field(..., min_length=1, max_length=160)
-    website_url: str = Field(..., min_length=1, max_length=300)
-    instagram_handle: Optional[str] = Field(default=None, max_length=200)
+    first_name: str = Field(..., min_length=1, max_length=80)
+    last_name: str = Field(..., min_length=1, max_length=80)
     email: EmailStr
     phone: str = Field(..., min_length=4, max_length=40)
-    city_state: str = Field(..., min_length=1, max_length=160)
-    city: Optional[str] = Field(default=None, max_length=80)
-    state: Optional[str] = Field(default=None, max_length=80)
-    biggest_issue: str = Field(..., min_length=1, max_length=160)
-    estimated_monthly_leads: Optional[str] = Field(default=None, max_length=60)
+    clinic_name: str = Field(..., min_length=1, max_length=160)
+    website: Optional[str] = Field(default=None, max_length=300)
+    instagram_url: Optional[str] = Field(default=None, max_length=300)
+    city: str = Field(..., min_length=1, max_length=80)
+    state: str = Field(..., min_length=1, max_length=80)
+    main_challenge: str = Field(..., min_length=1, max_length=200)
+    monthly_lead_volume: Optional[str] = Field(default=None, max_length=60)
     current_crm: Optional[str] = Field(default=None, max_length=120)
-    sms_consent: bool = Field(default=False)
+    sms_consent: bool = Field(...)
 
 
 class AuditRequest(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    full_name: str
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
-    clinic_name: str
-    website_url: str
-    instagram_handle: Optional[str] = None
+    first_name: str
+    last_name: str
     email: EmailStr
     phone: str
-    city_state: str
-    city: Optional[str] = None
-    state: Optional[str] = None
-    biggest_issue: str
-    estimated_monthly_leads: Optional[str] = None
+    clinic_name: str
+    website: Optional[str] = None
+    instagram_url: Optional[str] = None
+    city: str
+    state: str
+    main_challenge: str
+    monthly_lead_volume: Optional[str] = None
     current_crm: Optional[str] = None
     sms_consent: bool = False
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -108,14 +104,20 @@ class StatusCheckCreate(BaseModel):
 
 async def forward_to_ghl(payload: dict) -> None:
     """Fire-and-forget forwarding to GoHighLevel webhook if configured."""
+    log = logging.getLogger(__name__)
     webhook_url = os.environ.get("GHL_WEBHOOK_URL", "").strip()
     if not webhook_url:
+        log.info(
+            "GHL_WEBHOOK_URL not set — lead id=%s saved + emailed, skipping GHL forward.",
+            payload.get("id"),
+        )
         return
     try:
         async with httpx.AsyncClient(timeout=10.0) as http:
-            await http.post(webhook_url, json=payload)
+            resp = await http.post(webhook_url, json=payload)
+            log.info("GHL webhook forwarded lead id=%s status=%s", payload.get("id"), resp.status_code)
     except Exception as e:  # noqa: BLE001
-        logging.getLogger(__name__).warning("GHL webhook forward failed: %s", e)
+        log.warning("GHL webhook forward failed for lead id=%s: %s", payload.get("id"), e)
 
 
 # ---------- Routes ----------
@@ -139,38 +141,41 @@ async def create_audit_request(payload: AuditRequestCreate):
     # Fire-and-forget GHL webhook (non-blocking)
     asyncio.create_task(forward_to_ghl({
         "id": record.id,
-        "full_name": record.full_name,
         "first_name": record.first_name,
         "last_name": record.last_name,
-        "clinic_name": record.clinic_name,
-        "website_url": record.website_url,
-        "instagram_handle": record.instagram_handle,
+        "full_name": f"{record.first_name} {record.last_name}".strip(),
         "email": record.email,
         "phone": record.phone,
-        "city_state": record.city_state,
+        "clinic_name": record.clinic_name,
+        "website": record.website,
+        "instagram_url": record.instagram_url,
         "city": record.city,
         "state": record.state,
-        "biggest_issue": record.biggest_issue,
-        "estimated_monthly_leads": record.estimated_monthly_leads,
+        "main_challenge": record.main_challenge,
+        "monthly_lead_volume": record.monthly_lead_volume,
         "current_crm": record.current_crm,
         "sms_consent": record.sms_consent,
         "submitted_at": doc["created_at"],
         "source": "medspabookings.co/landing",
-        "form": "Free Med Spa Growth Audit",
+        "form": "Book Free Strategy Call",
     }))
 
     # Fire-and-forget email notification via Resend (non-blocking)
     lead_for_email = {
         "id": record.id,
-        "full_name": record.full_name,
-        "clinic_name": record.clinic_name,
-        "website_url": record.website_url,
-        "instagram_handle": record.instagram_handle,
+        "first_name": record.first_name,
+        "last_name": record.last_name,
         "email": record.email,
         "phone": record.phone,
-        "city_state": record.city_state,
-        "biggest_issue": record.biggest_issue,
-        "estimated_monthly_leads": record.estimated_monthly_leads,
+        "clinic_name": record.clinic_name,
+        "website": record.website,
+        "instagram_url": record.instagram_url,
+        "city": record.city,
+        "state": record.state,
+        "main_challenge": record.main_challenge,
+        "monthly_lead_volume": record.monthly_lead_volume,
+        "current_crm": record.current_crm,
+        "sms_consent": record.sms_consent,
         "created_at": record.created_at,
     }
     asyncio.create_task(asyncio.to_thread(send_lead_email, lead_for_email))
@@ -211,15 +216,19 @@ async def admin_test_email(_: str = Depends(require_admin)):
     """Trigger a sample lead email so the operator can verify Resend wiring + DNS."""
     sample = {
         "id": "test-" + uuid.uuid4().hex[:8],
-        "full_name": "Test Lead",
-        "clinic_name": "Verification Clinic",
-        "website_url": "https://medspabookings.co",
-        "instagram_handle": "@medspabookings",
+        "first_name": "Test",
+        "last_name": "Lead",
         "email": os.environ.get("ADMIN_EMAIL", "admin@medspabookings.co"),
         "phone": "+1 (555) 010-0100",
-        "city_state": "Miami, FL",
-        "biggest_issue": "Missed calls",
-        "estimated_monthly_leads": "50 – 100",
+        "clinic_name": "Verification Clinic",
+        "website": "https://medspabookings.co",
+        "instagram_url": "https://instagram.com/medspabookings",
+        "city": "Miami",
+        "state": "FL",
+        "main_challenge": "Missed calls",
+        "monthly_lead_volume": "50 – 100 / month",
+        "current_crm": "None yet",
+        "sms_consent": True,
         "created_at": datetime.now(timezone.utc),
     }
     email_id = await asyncio.to_thread(send_lead_email, sample)

@@ -25,15 +25,23 @@ def _format_when(dt: datetime) -> str:
 
 def render_lead_email(lead: dict) -> tuple[str, str, str]:
     """Return (subject, html, plain_text) for a new audit-form submission."""
-    full_name = _format_value(lead.get("full_name"))
+    first_name = lead.get("first_name") or ""
+    last_name = lead.get("last_name") or ""
+    full_name = f"{first_name} {last_name}".strip() or "Lead"
     clinic_name = _format_value(lead.get("clinic_name"))
     email = _format_value(lead.get("email"))
     phone = _format_value(lead.get("phone"))
-    website = _format_value(lead.get("website_url"))
-    instagram = _format_value(lead.get("instagram_handle"))
-    city_state = _format_value(lead.get("city_state"))
-    biggest_issue = _format_value(lead.get("biggest_issue"))
-    monthly_leads = _format_value(lead.get("estimated_monthly_leads"))
+    website = _format_value(lead.get("website"))
+    instagram = _format_value(lead.get("instagram_url"))
+    city = lead.get("city") or ""
+    state = lead.get("state") or ""
+    city_state = ", ".join([p for p in [city, state] if p]) or None
+    location = _format_value(city_state)
+    main_challenge = _format_value(lead.get("main_challenge"))
+    monthly_leads = _format_value(lead.get("monthly_lead_volume"))
+    current_crm = _format_value(lead.get("current_crm"))
+    sms_consent = "Yes — opted in to SMS" if lead.get("sms_consent") else "No"
+    full_name_safe = _format_value(full_name)
     submitted_at = lead.get("created_at")
     when_str = (
         _format_when(submitted_at)
@@ -41,7 +49,7 @@ def render_lead_email(lead: dict) -> tuple[str, str, str]:
         else _format_value(submitted_at)
     )
 
-    subject = f"New audit request — {lead.get('clinic_name') or 'Med Spa'} ({lead.get('full_name') or 'lead'})"
+    subject = f"New strategy call request — {lead.get('clinic_name') or 'Med Spa'} ({full_name})"
 
     def row(label: str, value: str) -> str:
         return (
@@ -74,36 +82,39 @@ def render_lead_email(lead: dict) -> tuple[str, str, str]:
           </tr>
           <tr>
             <td style="padding:24px 28px 8px 28px;">
-              <div style="font-size:18px;font-weight:600;color:#1a1a1a;">{full_name} · {clinic_name}</div>
+              <div style="font-size:18px;font-weight:600;color:#1a1a1a;">{full_name_safe} · {clinic_name}</div>
               <div style="font-size:13px;color:#888888;margin-top:4px;">Submitted {when_str}</div>
             </td>
           </tr>
           <tr>
             <td style="padding:8px 12px 24px 12px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
-                {row("Full Name", full_name)}
+                {row("First Name", _format_value(first_name))}
+                {row("Last Name", _format_value(last_name))}
                 {row("Clinic", clinic_name)}
                 {row("Email", email)}
                 {row("Phone", phone)}
+                {row("SMS Consent", sms_consent)}
                 {row("Website", website)}
                 {row("Instagram", instagram)}
-                {row("City / State", city_state)}
-                {row("Biggest Issue", biggest_issue)}
-                {row("Est. Monthly Leads", monthly_leads)}
+                {row("City / State", location)}
+                {row("Main Challenge", main_challenge)}
+                {row("Monthly Lead Volume", monthly_leads)}
+                {row("Current CRM / Booking", current_crm)}
                 {row("Submitted", when_str)}
               </table>
             </td>
           </tr>
           <tr>
             <td style="padding:0 28px 24px 28px;">
-              <a href="mailto:{email}" style="display:inline-block;background:#1a1a1a;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;">Reply to {full_name}</a>
+              <a href="mailto:{email}" style="display:inline-block;background:#1a1a1a;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;">Reply to {full_name_safe}</a>
               &nbsp;
               <a href="tel:{phone}" style="display:inline-block;background:#d4af37;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;">Call {phone}</a>
             </td>
           </tr>
           <tr>
             <td style="padding:18px 28px;background:#faf9f6;border-top:1px solid #eedea8;font-size:12px;color:#888888;">
-              This lead was captured by your MedSpaBookings.co audit form. The visitor's email is set as Reply-To, so just hit reply.
+              This lead was captured by your MedSpaBookings.co strategy-call form. The visitor's email is set as Reply-To, so just hit reply.
             </td>
           </tr>
         </table>
@@ -114,17 +125,20 @@ def render_lead_email(lead: dict) -> tuple[str, str, str]:
 </html>"""
 
     plain = (
-        f"New audit request — MedSpaBookings.co\n"
+        f"New strategy call request — MedSpaBookings.co\n"
         f"{'-' * 48}\n"
-        f"Full Name:           {lead.get('full_name') or '—'}\n"
+        f"First Name:          {first_name or '—'}\n"
+        f"Last Name:           {last_name or '—'}\n"
         f"Clinic:              {lead.get('clinic_name') or '—'}\n"
         f"Email:               {lead.get('email') or '—'}\n"
         f"Phone:               {lead.get('phone') or '—'}\n"
-        f"Website:             {lead.get('website_url') or '—'}\n"
-        f"Instagram:           {lead.get('instagram_handle') or '—'}\n"
-        f"City / State:        {lead.get('city_state') or '—'}\n"
-        f"Biggest Issue:       {lead.get('biggest_issue') or '—'}\n"
-        f"Estimated Leads/mo:  {lead.get('estimated_monthly_leads') or '—'}\n"
+        f"SMS Consent:         {'Yes' if lead.get('sms_consent') else 'No'}\n"
+        f"Website:             {lead.get('website') or '—'}\n"
+        f"Instagram:           {lead.get('instagram_url') or '—'}\n"
+        f"City / State:        {city_state or '—'}\n"
+        f"Main Challenge:      {lead.get('main_challenge') or '—'}\n"
+        f"Monthly Lead Volume: {lead.get('monthly_lead_volume') or '—'}\n"
+        f"Current CRM/Booking: {lead.get('current_crm') or '—'}\n"
         f"Submitted:           {when_str}\n"
     )
     return subject, html, plain

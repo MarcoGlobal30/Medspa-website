@@ -10,6 +10,7 @@ import {
   Globe,
   Instagram,
   MapPin,
+  MessageSquare,
   AlertTriangle,
   Sparkles,
 } from "lucide-react";
@@ -194,15 +195,19 @@ function Dashboard({ auth, onLogout }) {
     if (!rows.length) return;
     const cols = [
       "created_at",
-      "full_name",
-      "clinic_name",
+      "first_name",
+      "last_name",
       "email",
       "phone",
-      "city_state",
-      "website_url",
-      "instagram_handle",
-      "biggest_issue",
-      "estimated_monthly_leads",
+      "sms_consent",
+      "clinic_name",
+      "website",
+      "instagram_url",
+      "city",
+      "state",
+      "main_challenge",
+      "monthly_lead_volume",
+      "current_crm",
     ];
     const esc = (v) => {
       const s = v == null ? "" : String(v);
@@ -319,6 +324,9 @@ function Dashboard({ auth, onLogout }) {
 
 function LeadCard({ row }) {
   const when = row.created_at ? new Date(row.created_at) : null;
+  const fullName = `${row.first_name || ""} ${row.last_name || ""}`.trim() || "—";
+  const cityState = [row.city, row.state].filter(Boolean).join(", ");
+  const website = row.website;
   return (
     <article
       className="bg-white border border-[#eedea8]/50 rounded-3xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
@@ -327,33 +335,56 @@ function LeadCard({ row }) {
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="font-[Outfit] text-lg font-semibold text-[#1a1a1a]">
-            {row.full_name}
+            {fullName}
           </div>
           <div className="text-sm text-[#4a4a4a] mt-0.5">{row.clinic_name}</div>
         </div>
-        <span className="shrink-0 text-[11px] uppercase tracking-wider bg-[#faf9f6] border border-[#eedea8] text-[#1a1a1a] px-2 py-1 rounded-full">
-          {row.biggest_issue}
-        </span>
+        {row.main_challenge && (
+          <span className="shrink-0 text-[11px] uppercase tracking-wider bg-[#faf9f6] border border-[#eedea8] text-[#1a1a1a] px-2 py-1 rounded-full">
+            {row.main_challenge}
+          </span>
+        )}
       </div>
 
       <div className="mt-5 space-y-2 text-sm">
         <Row icon={<Mail className="h-4 w-4" />} value={row.email} href={`mailto:${row.email}`} />
         <Row icon={<Phone className="h-4 w-4" />} value={row.phone} href={`tel:${row.phone}`} />
-        <Row icon={<MapPin className="h-4 w-4" />} value={row.city_state} />
-        <Row
-          icon={<Globe className="h-4 w-4" />}
-          value={row.website_url}
-          href={row.website_url.startsWith("http") ? row.website_url : `https://${row.website_url}`}
-          external
-        />
-        <Row icon={<Instagram className="h-4 w-4" />} value={row.instagram_handle} />
+        {cityState && <Row icon={<MapPin className="h-4 w-4" />} value={cityState} />}
+        {website && (
+          <Row
+            icon={<Globe className="h-4 w-4" />}
+            value={website}
+            href={website.startsWith("http") ? website : `https://${website}`}
+            external
+          />
+        )}
+        <Row icon={<Instagram className="h-4 w-4" />} value={row.instagram_url} />
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        <span
+          className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full border ${
+            row.sms_consent
+              ? "bg-[#0f2540] text-white border-[#0f2540]"
+              : "bg-[#faf9f6] text-[#9B2226] border-[#9B2226]/20"
+          }`}
+          data-testid="admin-lead-sms-consent"
+        >
+          <MessageSquare className="h-3 w-3" />
+          SMS: {row.sms_consent ? "Opted in" : "No consent"}
+        </span>
+        {row.current_crm && (
+          <span className="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full bg-[#faf9f6] border border-[#eedea8] text-[#4a4a4a]">
+            CRM: {row.current_crm}
+          </span>
+        )}
       </div>
 
       <div className="mt-5 pt-4 border-t border-[#eedea8]/50 flex items-center justify-between text-xs text-[#888]">
         <span>
           Monthly leads:{" "}
           <span className="text-[#1a1a1a] font-medium">
-            {row.estimated_monthly_leads || "—"}
+            {row.monthly_lead_volume || "—"}
           </span>
         </span>
         <span>{when ? when.toLocaleString() : ""}</span>

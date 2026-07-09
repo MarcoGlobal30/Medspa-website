@@ -43,9 +43,9 @@ export default function Disclaimer() {
 
       <h2>External links</h2>
       <p>
-        Our site may link to third-party services (e.g., Calendly, Google
-        Calendar, Instagram, Resend). We are not responsible for the content,
-        availability, or policies of those external services.
+        Our site may link to or embed third-party services (e.g.,
+        GoHighLevel / LeadConnector, Instagram, Resend). We are not responsible
+        for the content, availability, or policies of those external services.
       </p>
 
       <h2>Contact</h2>
