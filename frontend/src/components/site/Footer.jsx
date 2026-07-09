@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Sparkles, Mail, Phone, Instagram, MapPin, Facebook } from "lucide-react";
+import { Sparkles, Mail, Phone, Instagram, Facebook, Globe } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
@@ -43,9 +43,55 @@ export default function Footer() {
             </div>
             <p className="mt-5 text-white/65 max-w-md leading-relaxed">
               Premium appointment-generation, CRM, and follow-up infrastructure
-              for U.S. med spas. Powered by{" "}
-              <span className="text-white font-medium">Marco Globals</span>.
+              for U.S. med spas.
             </p>
+
+            {/* MARCO GLOBAL LLC block */}
+            <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+              <div className="text-xs uppercase tracking-[0.18em] text-[#d4af37] font-medium">
+                Operated by
+              </div>
+              <div
+                className="font-[Outfit] text-lg font-semibold text-white mt-1"
+                data-testid="footer-company-name"
+              >
+                MARCO GLOBAL LLC
+              </div>
+              <ul className="mt-4 space-y-2.5 text-sm text-white/75">
+                <li className="flex items-center gap-2">
+                  <Mail className="h-4 w-4 text-[#d4af37]" />
+                  <a
+                    href={`mailto:${FOOTER_EMAIL}`}
+                    className="hover:text-white"
+                    data-testid="footer-email"
+                  >
+                    {FOOTER_EMAIL}
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Phone className="h-4 w-4 text-[#d4af37]" />
+                  <a
+                    href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}
+                    className="hover:text-white"
+                    data-testid="footer-phone"
+                  >
+                    {BRAND_PHONE}
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Globe className="h-4 w-4 text-[#d4af37]" />
+                  <a
+                    href="https://medspabookings.co"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white"
+                    data-testid="footer-website"
+                  >
+                    https://medspabookings.co
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div className="md:col-span-3">
@@ -60,20 +106,8 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <div className="msb-eyebrow text-white/50">Get in touch</div>
+            <div className="msb-eyebrow text-white/50">Follow</div>
             <ul className="mt-4 space-y-3 text-white/75 text-sm">
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-[#d4af37]" />
-                <a href={`mailto:${FOOTER_EMAIL}`} className="hover:text-white" data-testid="footer-email">
-                  {FOOTER_EMAIL}
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-[#d4af37]" />
-                <a href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`} className="hover:text-white" data-testid="footer-phone">
-                  {BRAND_PHONE}
-                </a>
-              </li>
               <li className="flex items-center gap-2">
                 <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                 <a
@@ -110,19 +144,15 @@ export default function Footer() {
                   MedSpaBookings.co on Facebook
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#d4af37]" />
-                <span className="text-white/65">United States</span>
-              </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-xs text-white/45">
-          <span>© {year} MedSpa Bookings. Operated under Marco Globals. All rights reserved.</span>
+          <span>© {year} MARCO GLOBAL LLC. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/privacy" className="hover:text-white" data-testid="footer-privacy">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-white" data-testid="footer-terms">Terms &amp; Conditions</Link>
+            <Link to="/terms" className="hover:text-white" data-testid="footer-terms">Terms of Service</Link>
             <Link to="/disclaimer" className="hover:text-white" data-testid="footer-disclaimer">Disclaimer</Link>
           </div>
         </div>

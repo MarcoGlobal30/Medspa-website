@@ -3,10 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { Sparkles, Menu, X, Instagram, Phone, Facebook } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { trackEvent } from "@/lib/scroll";
+import { openChatWidget } from "@/lib/chat";
 
-const CALENDLY_URL =
-  process.env.REACT_APP_CALENDLY_URL ||
-  "https://calendly.com/admin-medspabookings/15min";
 const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
 const INSTAGRAM_URL =
   process.env.REACT_APP_INSTAGRAM_URL ||
@@ -44,7 +42,8 @@ export default function Header() {
   }, [location.pathname]);
 
   const onCalendlyClick = () => {
-    trackEvent("strategy_call_click", { provider: "calendly", source: "header" });
+    trackEvent("chat_widget_open", { via: "primary", source: "header" });
+    openChatWidget();
   };
 
   return (
@@ -119,16 +118,14 @@ export default function Header() {
           >
             <WhatsAppIcon className="h-4 w-4" />
           </a>
-          <a
-            href={CALENDLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
             onClick={onCalendlyClick}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#0f2540] text-white text-sm py-2.5 px-5 font-medium hover:bg-[#1a3357] transition-colors"
             data-testid="header-cta-button"
           >
             Book Free Strategy Call
-          </a>
+          </button>
         </div>
 
         <button
@@ -154,16 +151,14 @@ export default function Header() {
                 {l.label}
               </Link>
             ))}
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
               onClick={onCalendlyClick}
               className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0f2540] text-white py-3 px-5 font-medium"
               data-testid="mobile-header-cta-button"
             >
               Book Free Strategy Call
-            </a>
+            </button>
             <div className="mt-2 grid grid-cols-4 gap-2 text-sm">
               <a
                 href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}

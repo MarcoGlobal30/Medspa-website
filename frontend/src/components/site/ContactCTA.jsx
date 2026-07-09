@@ -1,4 +1,4 @@
-import { Mail, Phone, ArrowRight } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import DualCTA from "./DualCTA";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { trackEvent } from "@/lib/scroll";
@@ -63,15 +63,8 @@ export default function ContactCTA() {
           </div>
 
           <p className="mt-6 text-xs md:text-sm text-white/55">
-            Prefer to send your details first?{" "}
-            <a
-              href="#audit-form"
-              className="underline underline-offset-2 hover:text-[#d4af37] inline-flex items-center gap-1"
-              data-testid="contact-cta-form-link"
-            >
-              Send via the booking enquiry form
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
+            Live chat available via the widget in the corner — replies within
+            minutes during business hours.
           </p>
         </div>
       </div>

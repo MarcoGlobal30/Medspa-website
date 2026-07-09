@@ -5,8 +5,6 @@ import Problem from "@/components/site/Problem";
 import Solution from "@/components/site/Solution";
 import Process from "@/components/site/Process";
 import Offer from "@/components/site/Offer";
-import CalendarSection from "@/components/site/CalendarSection";
-import AuditForm from "@/components/site/AuditForm";
 import Trust from "@/components/site/Trust";
 import FAQ from "@/components/site/FAQ";
 import ContactCTA from "@/components/site/ContactCTA";
@@ -23,8 +21,6 @@ export default function Landing() {
       <Solution />
       <Process />
       <Offer />
-      <CalendarSection />
-      <AuditForm />
       <Trust />
       <FAQ />
       <ContactCTA />
