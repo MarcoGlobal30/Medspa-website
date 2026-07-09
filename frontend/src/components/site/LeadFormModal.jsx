@@ -3,7 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Loader2, ArrowRight, ShieldCheck, CalendarDays } from "lucide-react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
@@ -156,10 +156,14 @@ export default function LeadFormModal() {
           <h2 className="font-[Outfit] text-2xl md:text-3xl font-semibold mt-3 leading-tight">
             Book Your Free Strategy Call
           </h2>
+          <DialogTitle className="sr-only">Book Your Free Strategy Call</DialogTitle>
           <p className="text-sm text-white/70 mt-2">
             Tell us about your clinic and we&apos;ll review where your bookings are
             leaking before we speak.
           </p>
+          <DialogDescription className="sr-only">
+            A short form to request your free 15-minute med spa strategy call. Twelve fields plus an SMS consent checkbox.
+          </DialogDescription>
         </div>
 
         <form onSubmit={onSubmit} className="px-6 md:px-8 py-6" data-testid="lead-form" noValidate>
@@ -293,7 +297,7 @@ export default function LeadFormModal() {
             </div>
             <Field label="Main Challenge" required>
               <Select
-                value={data.main_challenge || undefined}
+                value={data.main_challenge}
                 onValueChange={(v) => setField("main_challenge", v)}
               >
                 <SelectTrigger className="msb-lf-select" data-testid="lead-main-challenge">
@@ -310,7 +314,7 @@ export default function LeadFormModal() {
             </Field>
             <Field label="Monthly Lead Volume">
               <Select
-                value={data.monthly_lead_volume || undefined}
+                value={data.monthly_lead_volume}
                 onValueChange={(v) => setField("monthly_lead_volume", v)}
               >
                 <SelectTrigger className="msb-lf-select" data-testid="lead-monthly-volume">

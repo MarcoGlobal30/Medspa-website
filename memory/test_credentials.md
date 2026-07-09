@@ -26,8 +26,10 @@
   `RESEND_API_KEY` (backend env). Sender: `leads@medspabookings.co`,
   fallback `onboarding@resend.dev` until domain verification at
   https://resend.com/domains.
-- Calendly: `REACT_APP_CALENDLY_URL=https://calendly.com/admin-marcoglobals/15min`.
-- GoHighLevel webhook: `GHL_WEBHOOK_URL` empty — paste URL to enable forwarding.
+## Lead capture (updated Feb 2026)
+- Landing form is now a custom **LeadFormModal** (12 fields + SMS consent). NO Calendly/Google Calendar embeds.
+- Required fields: first_name, last_name, email, phone, clinic_name, city, state, main_challenge, sms_consent (checkbox must be checked, enforced on frontend).
+- GoHighLevel webhook: `GHL_WEBHOOK_URL` empty — paste URL to enable forwarding (form still saves + emails when empty).
 - Meta Pixel / GA4: env vars `REACT_APP_META_PIXEL_ID`, `REACT_APP_GA4_MEASUREMENT_ID`.
 
 ## Indexing

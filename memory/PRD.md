@@ -10,10 +10,17 @@ Premium, conversion-focused landing page for MedSpaBookings.co — a US med spa 
 
 ## Architecture
 - **Frontend:** React (CRA + craco), Tailwind, shadcn/ui (Accordion, Select, Sonner), lucide-react icons. Single landing page (`/app/frontend/src/pages/Landing.jsx`) composed of section components in `/app/frontend/src/components/site/`.
-- **Backend:** FastAPI (`/app/backend/server.py`) with `POST /api/audit-requests`, `GET /api/audit-requests`, MongoDB via Motor. Optional GoHighLevel webhook forwarding (`GHL_WEBHOOK_URL` env var, fire-and-forget via httpx).
+- **Backend:** FastAPI (`/app/backend/server.py`) with `POST /api/audit-requests` (public), `GET /api/admin/leads` + `GET /api/audit-requests` (HTTP Basic protected), MongoDB via Motor. GoHighLevel webhook forwarding (`GHL_WEBHOOK_URL` env var, fire-and-forget via httpx; skips gracefully with a clear log when unset). Resend email notifications via `/app/backend/emailer.py`.
 - **DB:** MongoDB collection `audit_requests` (UUID id, ISO datetime).
-- **Tracking:** Meta Pixel + GA4 placeholders in `/app/frontend/public/index.html`; `trackEvent('audit_request_submitted')` fires on success.
-- **Calendar:** Calendly iframe at `REACT_APP_CALENDLY_URL=https://calendly.com/admin-marcoglobals/15min`.
+- **Tracking:** Meta Pixel + GA4 placeholders in `/app/frontend/public/index.html`; `trackEvent('lead_form_submitted')` fires on success.
+- **Lead capture:** Custom `LeadFormModal` (shadcn Dialog) opened globally via window event `msb:open-lead-form` (helper `/app/frontend/src/lib/leadForm.js`), mounted once in `App.js`. NO external calendar embeds (Calendly/Google Calendar removed).
+- **Chat:** LeadConnector chat widget script injected globally in `index.html`; stays live but is NOT triggered by any CTA.
+
+## Lead form canonical schema (12 fields + SMS consent)
+`first_name, last_name, email, phone, clinic_name, website?, instagram_url?, city, state, main_challenge, monthly_lead_volume?, current_crm?, sms_consent`
+- **Required:** first_name, last_name, email, phone, clinic_name, city, state, main_challenge, sms_consent (must be checked — enforced on frontend).
+- **Optional:** website, instagram_url, monthly_lead_volume, current_crm.
+- SMS consent checkbox sits directly under the phone field (A2P/TCPA compliant copy: STOP/HELP, msg rates, not a condition of purchase).
 
 ## Core requirements (static)
 - White + soft beige + champagne gold (#D4AF37) palette; Outfit + DM Sans fonts.
@@ -22,6 +29,16 @@ Premium, conversion-focused landing page for MedSpaBookings.co — a US med spa 
 - Sticky mobile CTA on viewports < md.
 - No fake testimonials, no guarantees, compliance note in footer.
 - All interactive elements have `data-testid`.
+
+## What's been implemented (2026-02) — Lead Form Modal + GHL
+- Removed all Calendly / Google Calendar embeds and references (incl. legal pages: Privacy/Terms/Disclaimer now cite GoHighLevel/LeadConnector).
+- Every "Book Free Strategy Call" CTA (Header, Hero, Offer, Contact section, Sticky Mobile, Thank You, Contact page) opens the custom `LeadFormModal` via the `msb:open-lead-form` window event — NOT the chat widget.
+- `LeadFormModal.jsx`: 12 fields + SMS consent checkbox (under phone), shadcn Dialog with DialogTitle/Description a11y, submits to `POST /api/audit-requests`, redirects to `/thank-you`.
+- Backend refactored to clean 12-field canonical schema; GHL webhook forwards all fields (skips gracefully when `GHL_WEBHOOK_URL` empty, still returns 201 + email).
+- `emailer.py` HTML/plain email includes all new fields + SMS consent status.
+- `/admin` dashboard LeadCard + CSV export updated to new fields with an SMS-consent badge.
+- Deleted dead code: `AuditForm.jsx`, `CalendarSection.jsx`, `lib/chat.js`, unused `scrollToAuditForm`.
+- Tested: backend 14/14 pytest pass; frontend E2E (all CTAs open modal, validation, SMS-consent gate, 201 submit → thank-you, admin display + CSV) all pass. LeadConnector widget confirmed live and NOT CTA-triggered.
 
 ## What's been implemented (2025-12)
 - Full landing page (12 sections) with premium design, lucide icons, glassmorphism header.
