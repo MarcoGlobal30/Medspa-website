@@ -7,14 +7,15 @@ import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import Disclaimer from "@/pages/Disclaimer";
 import Contact from "@/pages/Contact";
-import LeadFormModal from "@/components/site/LeadFormModal";
+// A2P REVIEW MODE: custom lead form disabled. LeadConnector chat widget is the
+// only phone/SMS opt-in source. Re-enable by re-importing and mounting
+// <LeadFormModal /> (see /app/frontend/src/components/site/LeadFormModal.jsx).
 import { Toaster } from "@/components/ui/sonner";
 
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <LeadFormModal />
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/admin" element={<Admin />} />

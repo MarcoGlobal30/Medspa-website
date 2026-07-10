@@ -1,11 +1,16 @@
-import { CalendarDays } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { trackEvent } from "@/lib/scroll";
-import { openLeadForm } from "@/lib/leadForm";
+import { openChatWidget } from "@/lib/chat";
 
 /**
- * Single primary CTA — "Book Free Strategy Call".
- * Opens the custom lead-form modal (12 fields + SMS consent).
- * The LeadConnector chat widget stays live globally but is NOT triggered here.
+ * Primary CTA — "Book Free Strategy Call".
+ *
+ * A2P REVIEW MODE: all CTAs open the LeadConnector chat widget, which is the
+ * ONLY place that collects phone number + SMS consent while the A2P
+ * application is under review. The custom LeadFormModal is kept in the repo
+ * but is currently disabled (not mounted). To re-enable it after A2P approval,
+ * swap `openChatWidget()` back to `openLeadForm(source)` and re-mount
+ * <LeadFormModal /> in App.js.
  */
 export default function DualCTA({
   variant = "light",
@@ -16,8 +21,8 @@ export default function DualCTA({
 }) {
   const handle = (e) => {
     e?.preventDefault?.();
-    trackEvent("cta_click", { source, label });
-    openLeadForm(source);
+    trackEvent("chat_widget_open", { source, label });
+    openChatWidget();
   };
 
   const sizeCls = size === "lg" ? "px-8 py-4 text-base" : "px-7 py-3.5 text-sm md:text-base";
@@ -36,7 +41,7 @@ export default function DualCTA({
         className={`inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 hover:-translate-y-[1px] ${btnCls} ${sizeCls}`}
         data-testid={`dual-cta-primary-${source}`}
       >
-        <CalendarDays className="h-4 w-4" />
+        <MessageCircle className="h-4 w-4" />
         {label}
       </button>
     </div>
