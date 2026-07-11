@@ -30,6 +30,13 @@ Premium, conversion-focused landing page for MedSpaBookings.co — a US med spa 
 - No fake testimonials, no guarantees, compliance note in footer.
 - All interactive elements have `data-testid`.
 
+## A2P REVIEW MODE (2026-02) — custom form temporarily disabled
+- Per A2P 10DLC application: the **LeadConnector chat widget is the ONLY phone + SMS opt-in source**.
+- Every "Book Free Strategy Call" CTA (Header, Hero, Offer, Contact section, Sticky Mobile, Thank You, Contact page) opens the LeadConnector chat widget via `/app/frontend/src/lib/chat.js` (`openChatWidget()`).
+- The custom `LeadFormModal.jsx` + `lib/leadForm.js` remain in the repo but are **DISABLED** (not mounted in `App.js`). No website form collects phone numbers; no SMS-consent checkbox exists outside the chat widget; no calendar embed/booking form is active.
+- **To re-enable after A2P approval:** re-import + mount `<LeadFormModal />` in `App.js`, and switch `openChatWidget()` back to `openLeadForm(source)` in `DualCTA.jsx`, `Header.jsx`, `StickyMobileCTA.jsx`.
+- Legal pages (Privacy/Terms/Disclaimer), footer, and MARCO GLOBAL LLC details left unchanged per instruction. NOTE: Privacy Policy still describes a form-based SMS opt-in from the prior iteration — revisit if A2P reviewer requires the policy to reference the chat-widget opt-in instead.
+
 ## What's been implemented (2026-02) — Lead Form Modal + GHL
 - Removed all Calendly / Google Calendar embeds and references (incl. legal pages: Privacy/Terms/Disclaimer now cite GoHighLevel/LeadConnector).
 - Every "Book Free Strategy Call" CTA (Header, Hero, Offer, Contact section, Sticky Mobile, Thank You, Contact page) opens the custom `LeadFormModal` via the `msb:open-lead-form` window event — NOT the chat widget.
