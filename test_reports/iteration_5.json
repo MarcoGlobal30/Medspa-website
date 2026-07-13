@@ -1,0 +1,43 @@
+{
+  "summary": "Verified the CTA -> LeadConnector chat widget bug fix. All CTAs open the chat widget without scrolling the page, without opening a lead-form modal, and without navigating. openChatWidget() executes without throwing. Chat widget visibly expanded on both desktop and mobile.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "cta_scroll_measurements": {
+    "header-cta-button": {"scrollY_before": 0, "scrollY_after": 0, "delta": 0, "doc_bottom": 6456, "url_changed": false, "modal_opened": false, "jumped_to_bottom": false},
+    "dual-cta-primary-hero": {"scrollY_before": 0, "scrollY_after": 0, "delta": 0, "doc_bottom": 6456, "url_changed": false, "modal_opened": false, "jumped_to_bottom": false},
+    "dual-cta-primary-offer": {"scrollY_before": 4027, "scrollY_after": 4027, "delta": 0, "doc_bottom": 6456, "url_changed": false, "modal_opened": false, "jumped_to_bottom": false},
+    "dual-cta-primary-contact": {"scrollY_before": 5940, "scrollY_after": 5940, "delta": 0, "doc_bottom": 6456, "url_changed": false, "modal_opened": false, "jumped_to_bottom": false},
+    "sticky-mobile-cta (390x844)": {"scrollY_before": 488, "scrollY_after": 500, "delta": 12, "doc_bottom": 11153, "url_changed": false, "modal_opened": false, "jumped_to_bottom": false, "note": "12px delta is negligible browser scroll-restoration, not a jump to bottom"}
+  },
+  "widget_verification": {
+    "loader_script_present": true,
+    "loader_src": "https://widgets.leadconnectorhq.com/chat-widget/chat-widget.esm.js",
+    "chat-widget_custom_element_present": true,
+    "window.leadConnector.chatWidget.openWidget_available": true,
+    "openWidget_throws": false,
+    "widget_visually_opens_on_click": true
+  },
+  "cta_element_audit": [
+    {"testid": "dual-cta-primary-hero", "tag": "BUTTON", "type": "button", "href": null},
+    {"testid": "dual-cta-primary-offer", "tag": "BUTTON", "type": "button", "href": null},
+    {"testid": "dual-cta-primary-contact", "tag": "BUTTON", "type": "button", "href": null},
+    {"testid": "header-cta-button", "tag": "BUTTON", "type": "button", "href": null},
+    {"testid": "sticky-mobile-cta", "tag": "BUTTON", "type": "button", "href": null}
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "chat.js is clean, no scroll/redirect fallback (root cause removed). Retry loop caps at 15 attempts (3s) which is reasonable."
+  ],
+  "updated_files": [],
+  "success_rate": {"frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "The scroll-to-bottom regression is fixed. All 5 CTAs (header, hero, offer, contact, sticky-mobile) tested with scrollY before/after: no delta beyond 12px on mobile. Chat widget confirmed opening visually (screenshots captured). mobile-header-cta-button lives inside the collapsed mobile menu — not in DOM until hamburger is toggled; not required to test per this iteration.",
+  "rca of the issue": "Previous chat.js had a scroll-to-bottom fallback that fired when LeadConnector API/launcher weren't detected in time — that was the visible bug (CTA scrolled page to footer). Current chat.js relies on window.leadConnector.chatWidget.openWidget() with shadow-DOM launcher click and postMessage fallbacks, and NO scroll fallback. Verified working."
+}
