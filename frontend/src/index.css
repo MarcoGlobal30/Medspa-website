@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keep the LeadConnector (GoHighLevel) chat widget BELOW our primary UI so its
+   fixed shadow-DOM launcher/teaser never intercept taps on the mobile sticky
+   CTA (z-50) or the cookie consent banner (z-60). The host is position:static
+   by default (z-index ignored) and its children are position:fixed with a very
+   high z-index, escaping to the root stacking context. Forcing the host to
+   create its OWN stacking context (position + z-index) clamps those children. */
+chat-widget,
+#chat-widget,
+#chat-widget-container,
+div[id^="chat-widget"] {
+  position: relative !important;
+  z-index: 30 !important;
+  isolation: isolate !important;
+}
+
+
 :root {
   --msb-bg: #ffffff;
   --msb-bg-soft: #faf9f6;

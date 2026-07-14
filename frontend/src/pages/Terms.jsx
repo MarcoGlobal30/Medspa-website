@@ -1,8 +1,15 @@
 import LegalLayout from "@/components/site/LegalLayout";
+import Seo from "@/components/site/Seo";
 
 export default function Terms() {
   return (
-    <LegalLayout title="Terms & Conditions" eyebrow="Legal" lastUpdated="December 2025">
+    <>
+      <Seo
+        title="Terms & Conditions — MedSpaBookings.co"
+        description="The terms and conditions governing your use of MedSpaBookings.co, operated by MARCO GLOBAL LLC."
+        path="/terms"
+      />
+      <LegalLayout title="Terms & Conditions" eyebrow="Legal" lastUpdated="February 2026">
       <p>
         These Terms &amp; Conditions ("Terms") govern your use of the MedSpa
         Bookings website at{" "}
@@ -83,5 +90,6 @@ export default function Terms() {
         Phone: +1 662 344 5067
       </p>
     </LegalLayout>
+    </>
   );
 }

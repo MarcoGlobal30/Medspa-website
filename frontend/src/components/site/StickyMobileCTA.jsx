@@ -9,7 +9,7 @@ export default function StickyMobileCTA() {
   };
   return (
     <div
-      className="fixed bottom-3 left-3 right-3 z-40 md:hidden"
+      className="fixed bottom-3 left-3 right-3 z-50 md:hidden"
       data-testid="sticky-mobile-cta-wrapper"
     >
       <button

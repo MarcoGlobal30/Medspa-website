@@ -30,6 +30,17 @@ Premium, conversion-focused landing page for MedSpaBookings.co — a US med spa 
 - No fake testimonials, no guarantees, compliance note in footer.
 - All interactive elements have `data-testid`.
 
+## PRODUCTION READINESS PASS (2026-02) — GHL-only architecture
+- **Primary CTA = GoHighLevel booking calendar** (`REACT_APP_BOOKING_URL=https://links.medspabookings.co/widget/bookings/free-med-spa-growth-audit`) opened in an embedded modal (`BookingModal.jsx`, event `msb:open-booking`). Wired to Header, Hero, Offer, Contact, Footer, Sticky Mobile, 404.
+- **Secondary = LeadConnector chat widget** ("Chat With Us" + floating launcher). Chat widget clamped into its own stacking context in `index.css` so it never intercepts mobile CTA / cookie-banner taps.
+- **GoHighLevel = single source of truth.** Removed: custom lead form, MongoDB lead storage, `POST /api/audit-requests`, Resend email (`emailer.py`), `/admin` dashboard + `/api/admin/*`. Backend is now health-only.
+- **Compliance:** cookie consent banner (analytics/PostHog gated behind consent), dedicated Cookie Policy page (`/cookies`), rewritten Privacy Policy (GHL/chat/calendar/cookies/analytics/email+SMS/opt-out). SMS consent must live on the GHL booking form (not duplicated on the site).
+- **SEO:** per-page titles/meta/canonical via `Seo.jsx`, OG + Twitter images, favicon set + web manifest, JSON-LD (Organization/ProfessionalService/WebSite/FAQPage), sitemap.xml, robots.txt Sitemap directive, branded 404 page.
+- **Analytics:** GA4 + Meta Pixel env-ready but INACTIVE (empty IDs) — activate via `frontend/.env` + redeploy.
+- **Brand:** operator name standardized to "MARCO GLOBAL LLC".
+- Verified: backend 5/5 pytest; frontend E2E (all CTAs → booking modal w/ exact URL, chat secondary, cookie consent desktop+mobile, /admin→404, legal pages, mobile tap fixes) — see iteration_6.json + main-agent mobile self-test.
+- **Report:** `/app/WEBSITE_PRODUCTION_READINESS_FIX_REPORT.md`. **Not yet redeployed** (awaiting user approval).
+
 ## A2P REVIEW MODE (2026-02) — custom form temporarily disabled
 - Per A2P 10DLC application: the **LeadConnector chat widget is the ONLY phone + SMS opt-in source**.
 - Every "Book Free Strategy Call" CTA (Header, Hero, Offer, Contact section, Sticky Mobile, Thank You, Contact page) opens the LeadConnector chat widget via `/app/frontend/src/lib/chat.js` (`openChatWidget()`).
