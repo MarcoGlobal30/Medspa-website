@@ -1,7 +1,7 @@
 import { ShieldCheck, Mail, Phone, CalendarDays, MessageSquare, XCircle } from "lucide-react";
 
 const POINTS = [
-  { icon: ShieldCheck, label: "Operated under Marco Globals network" },
+  { icon: ShieldCheck, label: "Operated by MARCO GLOBAL LLC" },
   { icon: Mail, label: "Professional support email" },
   { icon: Phone, label: "U.S. phone contact" },
   { icon: CalendarDays, label: "Clear booking process" },
@@ -28,7 +28,7 @@ export default function Trust() {
             </p>
             <div className="mt-7 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#faf9f6] border border-[#eedea8] text-sm text-[#4a4a4a]">
               <ShieldCheck className="h-4 w-4 text-[#d4af37]" />
-              Operated under <strong className="font-semibold text-[#0f2540]">Marco Globals</strong>
+              Operated by <strong className="font-semibold text-[#0f2540]">MARCO GLOBAL LLC</strong>
             </div>
           </div>
 

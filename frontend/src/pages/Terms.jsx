@@ -13,7 +13,7 @@ export default function Terms() {
 
       <h2>1. Services</h2>
       <p>
-        MedSpa Bookings, operated under Marco Globals, provides marketing,
+        MedSpa Bookings, operated by MARCO GLOBAL LLC, provides marketing,
         automation, CRM, appointment-booking infrastructure, and related
         consulting services to U.S. medical spas, aesthetic clinics, injectors,
         laser clinics, wellness clinics, and cosmetic providers. We are not a
@@ -44,7 +44,7 @@ export default function Terms() {
       <h2>5. Intellectual property</h2>
       <p>
         All content on this website — copy, branding, design, code, and
-        graphics — is owned by MedSpa Bookings / Marco Globals or licensed for
+        graphics — is owned by MedSpaBookings.co / MARCO GLOBAL LLC or licensed for
         our use. You may not copy, redistribute, or use it for derivative
         products without written permission.
       </p>

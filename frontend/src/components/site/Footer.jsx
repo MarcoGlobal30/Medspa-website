@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Sparkles, Mail, Phone, Instagram, Facebook, Globe } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
+import DualCTA from "./DualCTA";
 
 const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
 const FOOTER_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "admin@medspabookings.co";
@@ -45,6 +46,10 @@ export default function Footer() {
               Premium appointment-generation, CRM, and follow-up infrastructure
               for U.S. med spas.
             </p>
+
+            <div className="mt-6">
+              <DualCTA source="footer" variant="dark" label="Book Free Strategy Call" />
+            </div>
 
             {/* MARCO GLOBAL LLC block */}
             <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
@@ -153,6 +158,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/privacy" className="hover:text-white" data-testid="footer-privacy">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-white" data-testid="footer-terms">Terms of Service</Link>
+            <Link to="/cookies" className="hover:text-white" data-testid="footer-cookies">Cookie Policy</Link>
             <Link to="/disclaimer" className="hover:text-white" data-testid="footer-disclaimer">Disclaimer</Link>
           </div>
         </div>

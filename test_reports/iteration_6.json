@@ -1,0 +1,59 @@
+{
+  "summary": "E2E production-readiness pass on MedSpaBookings.co (GHL-only architecture). Backend health-only contract verified (5/5 pytest passing). Frontend booking modal wired correctly for ALL primary CTAs (header, hero, offer, contact-section, footer, /contact page, 404 page) — iframe src EXACTLY equals REACT_APP_BOOKING_URL and 'open in new tab' href matches. Cookie consent works on desktop; /admin correctly renders 404; unknown routes render 404 with working buttons; old lead-form-modal is gone; footer legal links present. Two REAL bugs found: (1) HIGH — LeadConnector chat-widget overlays the sticky mobile CTA and cookie-decline button on mobile (390x844), blocking the primary mobile conversion path; (2) MEDIUM — /terms page has no <Seo> component so document.title is not set (falls back to default). Also a spec-vs-code testid drift: review states 'dual-cta-primary-contact-cta' but the actual testid is 'dual-cta-primary-contact' (source='contact' on the homepage ContactCTA).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "StickyMobileCTA + LeadConnector chat-widget",
+        "issue": "On mobile viewport (390x844) the LeadConnector <chat-widget> element intercepts pointer events over the sticky mobile CTA button. elementFromPoint at sticky-cta center returns <CHAT-WIDGET>, so tapping the primary mobile CTA does nothing — booking modal never opens. This breaks the primary conversion funnel on the exact viewport it was built for.",
+        "selector": "[data-testid='sticky-mobile-cta']",
+        "priority": "HIGH"
+      },
+      {
+        "component": "CookieConsent + LeadConnector chat-widget",
+        "issue": "On mobile viewport the same <chat-widget> overlays the cookie banner's Decline button (bottom-left of banner). elementFromPoint at [data-testid='cookie-decline'] returns <CHAT-WIDGET>. Users on mobile cannot decline cookies — likely GDPR/UX issue. Desktop Accept and Decline both work correctly.",
+        "selector": "[data-testid='cookie-decline']",
+        "priority": "HIGH"
+      },
+      {
+        "component": "Terms page (/terms)",
+        "issue": "Terms.jsx is missing the <Seo> component, so document.title stays on the default landing title 'MedSpa Bookings | High-Intent Appointment System for U.S. Med Spas' instead of a Terms-specific title. All other legal pages (/privacy, /cookies, /disclaimer) do set proper titles.",
+        "selector": "document.title on /terms",
+        "priority": "MEDIUM"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Mobile bottom-fixed layers",
+        "issues": ["Three fixed bottom elements compete on mobile: cookie banner (z-60), sticky CTA (z-40), and third-party chat-widget (highest). Need explicit stacking + margin/positioning rules so chat-widget doesn't cover the primary CTA and the decline button."]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "MOBILE OVERLAY FIX (HIGH): Reposition the LeadConnector chat widget on mobile OR raise StickyMobileCTA z-index above the chat-widget AND shift its horizontal position so the chat launcher doesn't sit on top of it. Confirm elementFromPoint at sticky CTA and cookie-decline returns the intended button on 390x844.",
+    "Add <Seo title='Terms & Conditions — MedSpaBookings.co' description=... path='/terms' /> to /app/frontend/src/pages/Terms.jsx (mirror Privacy.jsx/Cookies.jsx pattern).",
+    "Optional: align data-testid naming with the spec — review request refers to 'dual-cta-primary-contact-cta' but the ContactCTA section uses source='contact' → testid is 'dual-cta-primary-contact'. Either update the spec or change source to 'contact_cta' (matches the /contact page pattern of 'contact_page')."
+  ],
+  "critical_code_review_comments": [
+    "Terms.jsx is the only legal page missing SEO/canonical metadata — inconsistent with the SEO hardening goal of this iteration.",
+    "Sticky mobile CTA and LeadConnector chat widget both live in the bottom-safe-area with no explicit positioning coordination; this is a foreseeable collision and should be addressed as part of 'production readiness'.",
+    "BookingModal.jsx uses iframe scrolling='yes' but the outer DialogContent has 'overflow-hidden' — fine, just confirmed modal does not scroll the page body (body has data-scroll-locked set by Radix).",
+    "CookieConsent uses window.localStorage.setItem synchronously inside the click handler — logic is correct; failure on mobile is purely pointer-event interception, not a code bug in the component itself."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (5/5 pytest)", "frontend": "~85% (19/22 flow checks; 3 real issues surfaced)"},
+  "test_credentials": "N/A — no auth/admin exists anymore.",
+  "seed_data_creation": "None.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend contract is health-only and green — no need to re-run unless server.py changes. On frontend, focus retest on mobile 390x844: (a) tap sticky-mobile-cta and verify booking-modal opens; (b) tap cookie-decline (fresh localStorage) and verify localStorage 'msb_cookie_consent'='declined' and banner hides; (c) verify /terms document.title contains 'Terms'. Do NOT block on GHL calendar slot rendering inside iframe — iframe SRC equality is sufficient (external GHL configuration is out of scope). ContactCTA testid on homepage is 'dual-cta-primary-contact' (not 'contact-cta'); /contact page is 'dual-cta-primary-contact_page'.",
+  "rca of the issue": "The LeadConnector chat widget renders a full-viewport-anchored <chat-widget> web component with its own launcher at the bottom of the page. On mobile viewports its interactive hit area extends over the exact bottom band where (a) the sticky mobile CTA lives (bottom-3 left-3 right-3, z-40) and (b) the cookie banner's leftmost button (Decline) lives when the banner stretches full width. Because the chat widget is injected outside of React's stacking context and reaches z-index above z-40, Playwright (and real users) hit the chat widget instead of the intended button. Reproduction: viewport 390x844 → open homepage → observe elementFromPoint at center of [data-testid='sticky-mobile-cta'] → returns <CHAT-WIDGET>. Mitigation options: (1) increase sticky CTA z-index to > chat widget's (inspect its stacking context, likely z-2147483000-ish → sticky CTA cannot beat that easily); (2) hide the chat launcher on very small screens OR reposition it (LeadConnector supports offset settings); (3) hide sticky CTA when chat launcher is docked; (4) move sticky CTA higher (bottom-20) so it does not overlap the chat launcher's tap area."
+}

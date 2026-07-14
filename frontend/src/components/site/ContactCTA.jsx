@@ -27,7 +27,7 @@ export default function ContactCTA() {
           </p>
 
           <div className="mt-9 flex justify-center">
-            <DualCTA source="contact" variant="dark" align="center" size="lg" />
+            <DualCTA source="contact" variant="dark" align="center" size="lg" showChat />
           </div>
 
           <div className="mt-10 inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-6 bg-white/5 border border-white/10 backdrop-blur rounded-2xl px-6 py-4">

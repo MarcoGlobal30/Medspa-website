@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Sparkles, Menu, X, Instagram, Phone, Facebook } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { trackEvent } from "@/lib/scroll";
-import { openChatWidget } from "@/lib/chat";
+import { openBooking } from "@/lib/booking";
 
 const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
 const INSTAGRAM_URL =
@@ -42,8 +42,8 @@ export default function Header() {
   }, [location.pathname]);
 
   const onBookClick = () => {
-    trackEvent("chat_widget_open", { source: "header", label: "Book Free Strategy Call" });
-    openChatWidget();
+    trackEvent("cta_click", { source: "header", label: "Book Free Strategy Call", target: "booking_calendar" });
+    openBooking("header");
   };
 
   return (

@@ -4,6 +4,7 @@ import { CheckCircle2, CalendarDays, Sparkles, ArrowRight, Mail, Phone } from "l
 import DualCTA from "@/components/site/DualCTA";
 import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import Footer from "@/components/site/Footer";
+import Seo from "@/components/site/Seo";
 import { trackEvent } from "@/lib/scroll";
 
 const BRAND_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "admin@medspabookings.co";
@@ -18,12 +19,17 @@ export default function ThankYou() {
   const clinic = location.state?.clinic;
 
   useEffect(() => {
-    document.title = "Thank you — MedSpa Bookings";
     trackEvent("audit_request_thank_you_view", { has_name: !!name, has_clinic: !!clinic });
   }, [name, clinic]);
 
   return (
     <main className="bg-white min-h-screen flex flex-col">
+      <Seo
+        title="Thank you — MedSpaBookings.co"
+        description="Thanks for reaching out to MedSpaBookings.co."
+        path="/thank-you"
+        noindex
+      />
       <header className="bg-[#0f2540] text-white">
         <div className="msb-container py-6 flex items-center">
           <Link to="/" className="flex items-center gap-2.5" data-testid="thankyou-logo-link">

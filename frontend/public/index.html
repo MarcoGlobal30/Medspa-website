@@ -3,11 +3,29 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#FFFFFF" />
-        <meta name="description" content="MedSpa Bookings — premium appointment-generation, CRM, and follow-up system for U.S. med spas, aesthetic clinics, injectors, laser clinics, and wellness providers. Operated under Marco Globals." />
-        <meta property="og:title" content="MedSpa Bookings | High-Intent Appointment System for U.S. Med Spas" />
-        <meta property="og:description" content="Premium booking infrastructure for serious med spas — capture, qualify, follow up, and convert more enquiries into booked appointments." />
+        <meta name="theme-color" content="#0f2540" />
+        <meta name="description" content="MedSpaBookings.co — premium appointment-generation, CRM, and follow-up system for U.S. med spas, aesthetic clinics, injectors, laser clinics, and wellness providers. Operated by MARCO GLOBAL LLC." />
+        <link rel="canonical" href="https://medspabookings.co" />
+
+        <!-- Favicons & app icons -->
+        <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
+        <link rel="manifest" href="%PUBLIC_URL%/site.webmanifest" />
+
+        <meta property="og:title" content="MedSpaBookings.co | High-Intent Appointment System for U.S. Med Spas" />
+        <meta property="og:description" content="Fill Your Med Spa Calendar With High-Intent Appointments. Premium booking infrastructure — capture, qualify, follow up, and convert more enquiries into booked appointments." />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="MedSpaBookings.co" />
+        <meta property="og:url" content="https://medspabookings.co" />
+        <meta property="og:image" content="https://medspabookings.co/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="MedSpaBookings.co | High-Intent Appointment System for U.S. Med Spas" />
+        <meta name="twitter:description" content="Fill Your Med Spa Calendar With High-Intent Appointments." />
+        <meta name="twitter:image" content="https://medspabookings.co/twitter-image.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -181,7 +199,11 @@
             })(document, window.posthog || []);
             posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs", {
                 api_host: "https://us.i.posthog.com",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
+                person_profiles: "identified_only",
+                // Cookie-consent gated: nothing is captured until the visitor
+                // accepts cookies (see src/lib/analytics.js -> activateAnalytics).
+                opt_out_capturing_by_default: true,
+                disable_session_recording: true,
                 session_recording: {
                     recordCrossOriginIframes: true,
                     capturePerformance: false,

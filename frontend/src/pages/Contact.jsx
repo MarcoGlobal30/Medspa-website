@@ -1,9 +1,9 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Sparkles, Mail, Phone, Instagram, Facebook, MapPin, ArrowLeft } from "lucide-react";
 import DualCTA from "@/components/site/DualCTA";
 import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import Footer from "@/components/site/Footer";
+import Seo from "@/components/site/Seo";
 import { trackEvent } from "@/lib/scroll";
 
 const BRAND_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "admin@medspabookings.co";
@@ -70,12 +70,13 @@ const CHANNELS = [
 ];
 
 export default function Contact() {
-  useEffect(() => {
-    document.title = "Contact — MedSpa Bookings";
-  }, []);
-
   return (
     <main className="bg-white min-h-screen flex flex-col" data-testid="contact-page">
+      <Seo
+        title="Contact — MedSpaBookings.co"
+        description="Book a free med spa growth audit or reach MedSpaBookings.co directly by chat, WhatsApp, email, or phone."
+        path="/contact"
+      />
       <header className="bg-[#0f2540] text-white">
         <div className="msb-container py-6 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
@@ -105,7 +106,7 @@ export default function Contact() {
               channel below. WhatsApp is the fastest way to get a same-day reply.
             </p>
             <div className="mt-9 flex justify-center">
-              <DualCTA source="contact_page" align="center" size="lg" />
+              <DualCTA source="contact_page" align="center" size="lg" showChat />
             </div>
           </div>
 
@@ -149,9 +150,9 @@ export default function Contact() {
           <div className="mt-16 bg-white border border-[#eedea8]/50 rounded-3xl p-8 md:p-10">
             <div className="grid md:grid-cols-2 gap-6 items-start">
               <div>
-                <div className="msb-eyebrow text-[#888]">Operated under</div>
+                <div className="msb-eyebrow text-[#888]">Operated by</div>
                 <div className="font-[Outfit] text-2xl font-semibold text-[#0f2540] mt-2">
-                  Marco Globals
+                  MARCO GLOBAL LLC
                 </div>
                 <p className="text-sm text-[#4a4a4a] mt-3 leading-relaxed">
                   A growth-systems network building booking infrastructure for

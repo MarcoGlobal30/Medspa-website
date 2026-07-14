@@ -1,8 +1,15 @@
 import LegalLayout from "@/components/site/LegalLayout";
+import Seo from "@/components/site/Seo";
 
 export default function Disclaimer() {
   return (
-    <LegalLayout title="Disclaimer" eyebrow="Legal" lastUpdated="December 2025">
+    <>
+      <Seo
+        title="Disclaimer — MedSpaBookings.co"
+        description="MedSpaBookings.co is not a medical provider. We provide marketing, automation, CRM, and appointment-support services for clinics."
+        path="/disclaimer"
+      />
+      <LegalLayout title="Disclaimer" eyebrow="Legal" lastUpdated="February 2026">
       <p>
         <strong>
           This site is not a medical provider. We provide marketing,
@@ -54,5 +61,6 @@ export default function Disclaimer() {
         <a href="mailto:admin@medspabookings.co">admin@medspabookings.co</a>.
       </p>
     </LegalLayout>
+    </>
   );
 }
