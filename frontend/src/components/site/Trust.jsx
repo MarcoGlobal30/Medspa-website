@@ -1,9 +1,8 @@
-import { ShieldCheck, Mail, Phone, CalendarDays, MessageSquare, XCircle } from "lucide-react";
+import { ShieldCheck, Mail, CalendarDays, MessageSquare, XCircle } from "lucide-react";
 
 const POINTS = [
   { icon: ShieldCheck, label: "Operated by MARCO GLOBAL LLC" },
   { icon: Mail, label: "Professional support email" },
-  { icon: Phone, label: "U.S. phone contact" },
   { icon: CalendarDays, label: "Clear booking process" },
   { icon: MessageSquare, label: "Transparent consultation call" },
   { icon: XCircle, label: "No unrealistic guarantees · no fake reviews · no copied claims" },

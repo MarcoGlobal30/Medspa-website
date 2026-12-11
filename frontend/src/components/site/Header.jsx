@@ -1,26 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Sparkles, Menu, X, Instagram, Phone, Facebook } from "lucide-react";
-import WhatsAppIcon from "./WhatsAppIcon";
+import { Sparkles, Menu, X, Instagram, Facebook } from "lucide-react";
 import { trackEvent } from "@/lib/scroll";
 import { openBooking } from "@/lib/booking";
 
-const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
 const INSTAGRAM_URL =
   process.env.REACT_APP_INSTAGRAM_URL ||
   "https://www.instagram.com/medspabookings.co_";
 const FACEBOOK_URL =
   process.env.REACT_APP_FACEBOOK_URL ||
   "https://www.facebook.com/share/18eQnoUs82/";
-const WHATSAPP_URL =
-  process.env.REACT_APP_WHATSAPP_URL ||
-  "https://wa.me/message/WGN4LL3M223YM1";
 
 const NAV = [
   { label: "Home", href: "/", anchor: null },
   { label: "How It Works", href: "/#process", anchor: "process" },
   { label: "Services", href: "/#solution", anchor: "solution" },
-  { label: "Results", href: "/#trust", anchor: "trust" },
+  { label: "Why Us", href: "/#trust", anchor: "trust" },
   { label: "FAQ", href: "/#faq", anchor: "faq" },
   { label: "Contact", href: "/contact", anchor: null },
 ];
@@ -42,7 +37,7 @@ export default function Header() {
   }, [location.pathname]);
 
   const onBookClick = () => {
-    trackEvent("cta_click", { source: "header", label: "Book Free Strategy Call", target: "booking_calendar" });
+    trackEvent("cta_click", { source: "header", label: "Book a call", target: "email" });
     openBooking("header");
   };
 
@@ -80,14 +75,6 @@ export default function Header() {
 
         <div className="hidden md:flex items-center gap-2">
           <a
-            href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}
-            className="hidden xl:inline-flex items-center gap-1.5 text-xs text-[#4a4a4a] hover:text-[#0f2540]"
-            data-testid="header-phone"
-          >
-            <Phone className="h-3.5 w-3.5" />
-            {BRAND_PHONE}
-          </a>
-          <a
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -107,24 +94,13 @@ export default function Header() {
           >
             <Facebook className="h-4 w-4" />
           </a>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Message MedSpa Bookings on WhatsApp"
-            onClick={() => trackEvent("whatsapp_click", { source: "header" })}
-            className="h-9 w-9 flex items-center justify-center rounded-full border border-[#0f2540]/10 hover:border-[#25D366] hover:bg-[#25D366]/8 transition-colors text-[#0f2540] hover:text-[#128C7E]"
-            data-testid="header-whatsapp"
-          >
-            <WhatsAppIcon className="h-4 w-4" />
-          </a>
           <button
             type="button"
             onClick={onBookClick}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#0f2540] text-white text-sm py-2.5 px-5 font-medium hover:bg-[#1a3357] transition-colors"
             data-testid="header-cta-button"
           >
-            Book Free Strategy Call
+            Book a call
           </button>
         </div>
 
@@ -157,24 +133,9 @@ export default function Header() {
               className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0f2540] text-white py-3 px-5 font-medium"
               data-testid="mobile-header-cta-button"
             >
-              Book Free Strategy Call
+              Book a call
             </button>
-            <div className="mt-2 grid grid-cols-4 gap-2 text-sm">
-              <a
-                href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}
-                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#faf9f6] border border-[#eedea8]/40 text-[#0f2540]"
-              >
-                <Phone className="h-3.5 w-3.5" /> Call
-              </a>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("whatsapp_click", { source: "mobile_nav" })}
-                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#25D366]/10 border border-[#25D366]/20 text-[#128C7E]"
-              >
-                <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp
-              </a>
+            <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"

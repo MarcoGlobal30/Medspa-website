@@ -1,19 +1,14 @@
 import { Link } from "react-router-dom";
-import { Sparkles, Mail, Phone, Instagram, Facebook, Globe } from "lucide-react";
-import WhatsAppIcon from "./WhatsAppIcon";
+import { Sparkles, Mail, Instagram, Facebook, Globe } from "lucide-react";
 import DualCTA from "./DualCTA";
 
-const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
-const FOOTER_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "admin@medspabookings.co";
+const FOOTER_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "hello@medspabookings.co";
 const INSTAGRAM_URL =
   process.env.REACT_APP_INSTAGRAM_URL ||
   "https://www.instagram.com/medspabookings.co_";
 const FACEBOOK_URL =
   process.env.REACT_APP_FACEBOOK_URL ||
   "https://www.facebook.com/share/18eQnoUs82/";
-const WHATSAPP_URL =
-  process.env.REACT_APP_WHATSAPP_URL ||
-  "https://wa.me/message/WGN4LL3M223YM1";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -23,8 +18,8 @@ export default function Footer() {
         <div className="msb-container py-8">
           <p className="text-xs md:text-sm text-white/55 leading-relaxed max-w-4xl">
             <span className="text-white/80 font-medium">Disclaimer: </span>
-            This site is not a medical provider. We provide marketing,
-            automation, CRM, and appointment-support services for clinics.
+            This site is not a medical provider. We provide AI receptionist,
+            automation, and appointment-support services for clinics.
             Messaging systems should be used with proper patient consent,
             opt-out options, and compliant communication practices.
           </p>
@@ -43,12 +38,12 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-5 text-white/65 max-w-md leading-relaxed">
-              Premium appointment-generation, CRM, and follow-up infrastructure
-              for U.S. med spas.
+              Done-for-you AI receptionists for U.S. med spas and aesthetic
+              clinics.
             </p>
 
             <div className="mt-6">
-              <DualCTA source="footer" variant="dark" label="Book Free Strategy Call" />
+              <DualCTA source="footer" variant="dark" />
             </div>
 
             {/* MARCO GLOBAL LLC block */}
@@ -71,16 +66,6 @@ export default function Footer() {
                     data-testid="footer-email"
                   >
                     {FOOTER_EMAIL}
-                  </a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Phone className="h-4 w-4 text-[#d4af37]" />
-                  <a
-                    href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}
-                    className="hover:text-white"
-                    data-testid="footer-phone"
-                  >
-                    {BRAND_PHONE}
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
@@ -113,18 +98,6 @@ export default function Footer() {
           <div className="md:col-span-4">
             <div className="msb-eyebrow text-white/50">Follow</div>
             <ul className="mt-4 space-y-3 text-white/75 text-sm">
-              <li className="flex items-center gap-2">
-                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white"
-                  data-testid="footer-whatsapp"
-                >
-                  WhatsApp Us
-                </a>
-              </li>
               <li className="flex items-center gap-2">
                 <Instagram className="h-4 w-4 text-[#d4af37]" />
                 <a

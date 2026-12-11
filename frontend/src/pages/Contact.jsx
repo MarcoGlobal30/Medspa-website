@@ -1,15 +1,11 @@
 import { Link } from "react-router-dom";
-import { Sparkles, Mail, Phone, Instagram, Facebook, MapPin, ArrowLeft } from "lucide-react";
+import { Sparkles, Mail, Instagram, Facebook, MapPin, ArrowLeft } from "lucide-react";
 import DualCTA from "@/components/site/DualCTA";
-import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import Footer from "@/components/site/Footer";
 import Seo from "@/components/site/Seo";
 import { trackEvent } from "@/lib/scroll";
 
-const BRAND_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "admin@medspabookings.co";
-const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
-const WHATSAPP_URL =
-  process.env.REACT_APP_WHATSAPP_URL || "https://wa.me/message/WGN4LL3M223YM1";
+const BRAND_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "hello@medspabookings.co";
 const INSTAGRAM_URL =
   process.env.REACT_APP_INSTAGRAM_URL ||
   "https://www.instagram.com/medspabookings.co_";
@@ -19,17 +15,6 @@ const FACEBOOK_URL =
 
 const CHANNELS = [
   {
-    key: "whatsapp",
-    label: "WhatsApp",
-    value: "Message us on WhatsApp",
-    href: WHATSAPP_URL,
-    external: true,
-    accent: "#25D366",
-    icon: (cls) => <WhatsAppIcon className={cls} />,
-    testid: "contact-card-whatsapp",
-    badge: "Fastest reply",
-  },
-  {
     key: "email",
     label: "Email",
     value: BRAND_EMAIL,
@@ -37,15 +22,6 @@ const CHANNELS = [
     accent: "#d4af37",
     icon: (cls) => <Mail className={cls} />,
     testid: "contact-card-email",
-  },
-  {
-    key: "phone",
-    label: "Phone (U.S.)",
-    value: BRAND_PHONE,
-    href: `tel:${BRAND_PHONE.replace(/\s/g, "")}`,
-    accent: "#d4af37",
-    icon: (cls) => <Phone className={cls} />,
-    testid: "contact-card-phone",
   },
   {
     key: "instagram",
@@ -74,7 +50,7 @@ export default function Contact() {
     <main className="bg-white min-h-screen flex flex-col" data-testid="contact-page">
       <Seo
         title="Contact — MedSpaBookings.co"
-        description="Book a free med spa growth audit or reach MedSpaBookings.co directly by chat, WhatsApp, email, or phone."
+        description="Book a call with MedSpaBookings.co or reach us directly by email."
         path="/contact"
       />
       <header className="bg-[#0f2540] text-white">
@@ -99,20 +75,19 @@ export default function Contact() {
           <div className="text-center max-w-3xl mx-auto">
             <div className="msb-eyebrow">Contact</div>
             <h1 className="font-[Outfit] text-4xl md:text-5xl font-semibold tracking-tight text-[#0f2540] mt-3 leading-[1.1]">
-              Let's review your booking flow.
+              Let's talk about your missed calls.
             </h1>
             <p className="msb-body mt-5">
-              Book a free 15-minute strategy call or reach us directly on any
-              channel below. WhatsApp is the fastest way to get a same-day reply.
+              Email us to book a call, or find us on the channels below.
             </p>
             <div className="mt-9 flex justify-center">
-              <DualCTA source="contact_page" align="center" size="lg" showChat />
+              <DualCTA source="contact_page" align="center" size="lg" />
             </div>
           </div>
 
-          {/* 5-card channel grid */}
+          {/* Channel grid */}
           <div
-            className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5"
+            className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5"
             data-testid="contact-channels-grid"
           >
             {CHANNELS.map((c) => (
@@ -155,16 +130,14 @@ export default function Contact() {
                   MARCO GLOBAL LLC
                 </div>
                 <p className="text-sm text-[#4a4a4a] mt-3 leading-relaxed">
-                  A growth-systems network building booking infrastructure for
-                  premium service businesses.
+                  The company behind MedSpaBookings.co.
                 </p>
               </div>
               <div className="text-sm text-[#4a4a4a] leading-relaxed flex items-start gap-3">
                 <MapPin className="h-4 w-4 mt-0.5 text-[#d4af37]" />
                 <span>
                   Serving U.S. med spas, aesthetic clinics, injectors, laser
-                  clinics, and wellness providers — remotely, with U.S. time
-                  zone coverage.
+                  clinics, and wellness providers, remotely.
                 </span>
               </div>
             </div>

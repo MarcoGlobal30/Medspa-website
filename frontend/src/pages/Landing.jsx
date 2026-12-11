@@ -22,8 +22,7 @@ const JSON_LD = [
     legalName: "MARCO GLOBAL LLC",
     url: SITE_URL,
     logo: `${SITE_URL}/favicon-32x32.png`,
-    email: "admin@medspabookings.co",
-    telephone: "+1-662-344-5067",
+    email: "hello@medspabookings.co",
     sameAs: [
       "https://www.instagram.com/medspabookings.co_",
       "https://www.facebook.com/share/18eQnoUs82/",
@@ -34,11 +33,12 @@ const JSON_LD = [
     "@type": "ProfessionalService",
     name: "MedSpaBookings.co",
     description:
-      "Premium appointment-generation, CRM, and follow-up infrastructure for U.S. med spas, aesthetic clinics, injectors, laser clinics, and wellness providers.",
+      "Done-for-you AI receptionist for U.S. med spas and aesthetic clinics that answers missed and after-hours calls, takes the booking request, and texts a confirmation.",
     url: SITE_URL,
     areaServed: "US",
     provider: { "@type": "Organization", name: "MARCO GLOBAL LLC" },
     serviceType: [
+      "AI receptionist",
       "Lead generation",
       "AI SMS/email follow-up",
       "Appointment booking automation",
@@ -78,7 +78,7 @@ const JSON_LD = [
         name: "How fast can the system be launched?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Most core systems can be structured quickly once assets, offers, and booking requirements are clear. We typically work to a 14-day launch roadmap, adjusted to clinic complexity.",
+          text: "It depends on your phone setup and booking requirements. We agree a timeline with you on the call, before any work starts.",
         },
       },
       {
@@ -91,7 +91,7 @@ const JSON_LD = [
       },
       {
         "@type": "Question",
-        name: "What happens on the free strategy call?",
+        name: "What happens on the call?",
         acceptedAnswer: {
           "@type": "Answer",
           text: "We review your current booking process, identify leaks, and show what system would fit your clinic. No pressure, no scripted pitch — just a clear look at what's working and what's leaking.",
@@ -105,8 +105,8 @@ export default function Landing() {
   return (
     <main className="bg-white text-[#0f2540]" data-testid="landing-root">
       <Seo
-        title="MedSpaBookings.co | High-Intent Appointment System for U.S. Med Spas"
-        description="Fill your med spa calendar with high-intent appointments. We install lead capture, AI follow-up, booking automation, and a clean CRM pipeline for U.S. med spas. Book your free strategy call."
+        title="MedSpaBookings.co | AI Receptionist for U.S. Med Spas"
+        description="A done-for-you AI receptionist for U.S. med spas: it answers missed and after-hours calls, takes the booking request, and texts a confirmation."
         path="/"
         jsonLd={JSON_LD}
       />

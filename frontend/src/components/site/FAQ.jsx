@@ -16,14 +16,14 @@ const FAQS = [
   },
   {
     q: "How fast can the system be launched?",
-    a: "Most core systems can be structured quickly once assets, offers, and booking requirements are clear. We typically work to a 14-day launch roadmap, adjusted to clinic complexity.",
+    a: "It depends on your phone setup and booking requirements. We agree a timeline with you on the call, before any work starts.",
   },
   {
     q: "Do you guarantee bookings?",
     a: "No responsible company should guarantee exact bookings without knowing traffic, offer, location, and clinic quality. We build and optimize the system designed to improve conversion — and we're transparent about the levers.",
   },
   {
-    q: "What happens on the free strategy call?",
+    q: "What happens on the call?",
     a: "We review your current booking process, identify leaks, and show what system would fit your clinic. No pressure, no scripted pitch — just a clear look at what's working and what's leaking.",
   },
 ];
