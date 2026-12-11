@@ -57,7 +57,7 @@ export default function Hero() {
             </p>
 
             {/* Trust badges */}
-            <div className="mt-8 flex flex-wrap gap-2" data-testid="hero-trust-badges">
+            <div className="mt-8 hidden sm:flex flex-wrap gap-2" data-testid="hero-trust-badges">
               {[
                 "Answers Missed Calls",
                 "After-Hours Coverage",
