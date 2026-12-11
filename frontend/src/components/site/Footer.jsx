@@ -38,8 +38,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-5 text-white/65 max-w-md leading-relaxed">
-              Done-for-you AI receptionists for U.S. med spas and aesthetic
-              clinics.
+              Done-for-you AI receptionists for U.S. med spas, with a full booking
+              system as the upgrade.
             </p>
 
             <div className="mt-6">
@@ -88,8 +88,9 @@ export default function Footer() {
             <div className="msb-eyebrow text-white/50">Navigate</div>
             <ul className="mt-4 space-y-3 text-white/75 text-sm">
               <li><Link to="/" className="hover:text-white" data-testid="footer-link-home">Home</Link></li>
+              <li><a href="/#receptionist" className="hover:text-white" data-testid="footer-link-receptionist">AI Receptionist</a></li>
+              <li><a href="/#system" className="hover:text-white" data-testid="footer-link-system">Full System</a></li>
               <li><a href="/#process" className="hover:text-white" data-testid="footer-link-how">How It Works</a></li>
-              <li><a href="/#solution" className="hover:text-white" data-testid="footer-link-services">Services</a></li>
               <li><a href="/#faq" className="hover:text-white" data-testid="footer-link-faq">FAQ</a></li>
               <li><Link to="/contact" className="hover:text-white" data-testid="footer-link-contact">Contact</Link></li>
             </ul>

@@ -1,33 +1,33 @@
 const STEPS = [
   {
     num: "01",
-    title: "Audit Your Current Booking Flow",
-    body: "We review your website, Instagram, enquiry process, follow-up speed, and CRM gaps.",
+    title: "Free After-Hours Test Call",
+    body: "With your permission, we call your clinic's public line after closing and send you a one-page note on what a new client experiences. There is no charge, and we need no access to your systems.",
   },
   {
     num: "02",
-    title: "Build Your Conversion System",
-    body: "We create landing pages, forms, automations, reminders, pipeline stages, and booking flows.",
+    title: "A Call About Your Setup",
+    body: "On a video call, we go through your hours, your treatments and how you take bookings today.",
   },
   {
     num: "03",
-    title: "Launch and Optimize",
-    body: "We track enquiries, booked calls, show-up rates, and conversion bottlenecks.",
+    title: "We Build and Test It",
+    body: "We set up the receptionist in accounts under your clinic's name and test it with you before it goes live.",
   },
   {
     num: "04",
-    title: "Scale What Works",
-    body: "Once the system converts, add paid ads, influencer traffic, Instagram campaigns, or referral campaigns.",
+    title: "Go Live, Then Upgrade if You Want",
+    body: "The receptionist starts answering your missed and after-hours calls. The full MedSpaBookings system is available once it is running.",
   },
 ];
 
 export default function Process() {
   return (
-    <section id="process" className="msb-section bg-[#faf9f6]" data-testid="process-section">
+    <section id="process" className="msb-section bg-white scroll-mt-20" data-testid="process-section">
       <div className="msb-container">
         <div className="max-w-3xl">
           <div className="msb-eyebrow">How it works</div>
-          <h2 className="msb-h2 mt-3 text-[#0f2540]">Simple System. Serious Execution.</h2>
+          <h2 className="msb-h2 mt-3 text-[#0f2540]">From Test Call to Live Receptionist</h2>
         </div>
 
         <div className="mt-12 grid md:grid-cols-2 xl:grid-cols-4 gap-5 md:gap-6 relative">

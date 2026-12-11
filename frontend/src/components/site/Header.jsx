@@ -13,9 +13,9 @@ const FACEBOOK_URL =
 
 const NAV = [
   { label: "Home", href: "/", anchor: null },
+  { label: "AI Receptionist", href: "/#receptionist", anchor: "receptionist" },
+  { label: "Full System", href: "/#system", anchor: "system" },
   { label: "How It Works", href: "/#process", anchor: "process" },
-  { label: "Services", href: "/#solution", anchor: "solution" },
-  { label: "Why Us", href: "/#trust", anchor: "trust" },
   { label: "FAQ", href: "/#faq", anchor: "faq" },
   { label: "Contact", href: "/contact", anchor: null },
 ];

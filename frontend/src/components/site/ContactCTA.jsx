@@ -15,8 +15,9 @@ export default function ContactCTA() {
             What Happens to Your After-Hours Calls?
           </h2>
           <p className="mt-5 text-base md:text-lg text-white/75 leading-relaxed">
-            Book a call and we'll look at what a new client experiences when
-            they phone your med spa and nobody can answer.
+            Book a call, or ask for the free test call: with your permission
+            we phone your public line after closing and send you a one-page
+            note on what a new client experiences.
           </p>
 
           <div className="mt-9 flex justify-center">

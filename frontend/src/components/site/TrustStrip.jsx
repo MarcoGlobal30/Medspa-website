@@ -1,11 +1,10 @@
 export default function TrustStrip() {
   const items = [
-    "Lead Generation",
-    "AI Follow-Up",
-    "Booking Automation",
-    "CRM Pipeline",
-    "Missed-Call Text Back",
-    "Reputation Flows",
+    "Missed Calls Answered",
+    "After-Hours Coverage",
+    "Booking Requests Taken",
+    "Confirmation Texts",
+    "Set Up for You",
   ];
   return (
     <section className="bg-[#0f2540] text-white" data-testid="trust-strip">
