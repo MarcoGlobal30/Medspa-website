@@ -51,18 +51,20 @@ export default function Problem() {
           </p>
         </div>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+        <div className="mt-8 sm:mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 md:gap-6">
           {PROBLEMS.map((p, i) => (
             <div
               key={p.title}
-              className="msb-card p-7 md:p-8 hover:-translate-y-1 transition-transform duration-300"
+              className="msb-card p-5 sm:p-7 md:p-8 flex gap-4 sm:block hover:-translate-y-1 transition-transform duration-300"
               data-testid={`problem-card-${i + 1}`}
             >
-              <div className="h-11 w-11 rounded-xl bg-[#f5f2ea] flex items-center justify-center mb-5">
+              <div className="h-11 w-11 shrink-0 rounded-xl bg-[#f5f2ea] flex items-center justify-center sm:mb-5">
                 <p.icon className="h-5 w-5 text-[#0f2540]" strokeWidth={1.6} />
               </div>
-              <h3 className="msb-h3 text-lg md:text-xl text-[#0f2540]">{p.title}</h3>
-              <p className="mt-3 text-[#4a4a4a] leading-relaxed text-[15px]">{p.body}</p>
+              <div>
+                <h3 className="msb-h3 text-lg md:text-xl text-[#0f2540]">{p.title}</h3>
+                <p className="mt-1.5 sm:mt-3 text-[#4a4a4a] leading-relaxed text-[15px]">{p.body}</p>
+              </div>
             </div>
           ))}
         </div>

@@ -1,9 +1,9 @@
-import { ShieldCheck, KeyRound, Video, Layers, XCircle, FileText } from "lucide-react";
+import { ShieldCheck, KeyRound, Video, Layers, XCircle, FileText, UserRound } from "lucide-react";
 
 const POINTS = [
-  { icon: ShieldCheck, label: "Operated by MARCO GLOBAL LLC, a Wyoming company" },
+  { icon: UserRound, label: "Founder-led: you deal with the founder directly, from the first call to go-live" },
   { icon: KeyRound, label: "Every account is created in your clinic's name" },
-  { icon: Video, label: "Our calls with you are on video, with our camera on" },
+  { icon: Video, label: "Calls with you are on video, with the camera on" },
   { icon: Layers, label: "Keep the CRM or text-back tool you already use" },
   { icon: XCircle, label: "No promises of bookings, revenue or return on investment" },
   { icon: FileText, label: "The test-call note reports what happened, including when your clinic handled the call well" },

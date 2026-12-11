@@ -30,18 +30,18 @@ export default function Process() {
           <h2 className="msb-h2 mt-3 text-[#0f2540]">From Test Call to Live Receptionist</h2>
         </div>
 
-        <div className="mt-12 grid md:grid-cols-2 xl:grid-cols-4 gap-5 md:gap-6 relative">
+        <div className="mt-8 md:mt-12 grid md:grid-cols-2 xl:grid-cols-4 gap-3 md:gap-6 relative">
           <div className="hidden xl:block absolute top-12 left-[12%] right-[12%] h-px bg-gradient-to-r from-transparent via-[#d4af37]/40 to-transparent" />
           {STEPS.map((s, i) => (
             <div
               key={s.num}
-              className="relative msb-card p-7 md:p-9"
+              className="relative msb-card p-6 md:p-9"
               data-testid={`process-step-${i + 1}`}
             >
-              <div className="font-[Outfit] text-5xl font-semibold text-[#d4af37]/85 leading-none">
+              <div className="font-[Outfit] text-4xl md:text-5xl font-semibold text-[#d4af37]/85 leading-none">
                 {s.num}
               </div>
-              <h3 className="msb-h3 mt-5 text-[#0f2540]">{s.title}</h3>
+              <h3 className="msb-h3 mt-3 md:mt-5 text-[#0f2540]">{s.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-[#4a4a4a]">{s.body}</p>
             </div>
           ))}

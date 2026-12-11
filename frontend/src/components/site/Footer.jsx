@@ -13,7 +13,7 @@ const FACEBOOK_URL =
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-[#08182b] text-white" data-testid="site-footer">
+    <footer className="bg-[#08182b] text-white pb-20 md:pb-0" data-testid="site-footer">
       <div className="border-b border-white/10">
         <div className="msb-container py-8">
           <p className="text-xs md:text-sm text-white/55 leading-relaxed max-w-4xl">
