@@ -15,13 +15,13 @@ export default function ContactCTA() {
             What Happens to Your After-Hours Calls?
           </h2>
           <p className="mt-5 text-base md:text-lg text-white/75 leading-relaxed">
-            Book a call, or ask for the free test call: with your permission
-            we phone your public line after closing and send you a one-page
-            note on what a new client experiences.
+            Start with the free test call: with your permission, we phone your
+            public line after closing and send you a one-page note on what a
+            new client experiences. Or book a call and ask us anything.
           </p>
 
           <div className="mt-9 flex justify-center">
-            <DualCTA source="contact" variant="dark" align="center" size="lg" />
+            <DualCTA source="contact" variant="dark" align="center" size="lg" withTestCall />
           </div>
 
           <div className="mt-10 inline-flex items-center bg-white/5 border border-white/10 backdrop-blur rounded-2xl px-6 py-4">

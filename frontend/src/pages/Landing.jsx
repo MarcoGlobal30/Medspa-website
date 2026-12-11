@@ -2,7 +2,7 @@ import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
 import TrustStrip from "@/components/site/TrustStrip";
 import Problem from "@/components/site/Problem";
-import Solution from "@/components/site/Solution";
+import FreeTestCall from "@/components/site/FreeTestCall";
 import Process from "@/components/site/Process";
 import Offer from "@/components/site/Offer";
 import Trust from "@/components/site/Trust";
@@ -86,7 +86,7 @@ export default function Landing() {
       <Hero />
       <TrustStrip />
       <Problem />
-      <Solution />
+      <FreeTestCall />
       <Offer />
       <Process />
       <Trust />
