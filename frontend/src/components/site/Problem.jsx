@@ -1,60 +1,53 @@
-import {
-  Instagram,
-  Clock3,
-  Workflow,
-  CalendarX,
-  LayoutGrid,
-  TrendingDown,
-} from "lucide-react";
+import { Moon, Users, Voicemail, ClipboardList, Sunrise, CalendarOff } from "lucide-react";
 
 const PROBLEMS = [
   {
-    icon: Instagram,
-    title: "Missed Instagram and website enquiries",
-    body: "DMs and form submissions pile up while the front desk is busy. Real intent goes unanswered.",
+    icon: Moon,
+    title: "Calls after closing",
+    body: "People phone when they are free, and that is often after your clinic has closed for the day.",
   },
   {
-    icon: Clock3,
-    title: "Slow follow-up after lead submission",
-    body: "Speed-to-lead is decisive in aesthetics. Each hour of delay quietly costs consultations.",
+    icon: Users,
+    title: "A busy front desk",
+    body: "One person can't check in a client and answer the phone at the same moment.",
   },
   {
-    icon: Workflow,
-    title: "No automated nurturing system",
-    body: "Prospects rarely book on the first touch — without sequenced follow-up, most go cold.",
+    icon: Voicemail,
+    title: "Voicemail",
+    body: "A caller who reaches voicemail may hang up and try the next clinic on their list.",
   },
   {
-    icon: CalendarX,
-    title: "Weak booking conversion",
-    body: "Interest doesn't equal calendar. Without a clean booking flow, intent never becomes appointments.",
+    icon: ClipboardList,
+    title: "No record of the request",
+    body: "A missed call shows a number. It doesn't show which treatment the caller wanted or when they could come in.",
   },
   {
-    icon: LayoutGrid,
-    title: "No proper CRM pipeline",
-    body: "Leads scattered across DMs, inboxes, and notepads. No clear view of who needs what, when.",
+    icon: Sunrise,
+    title: "Next-morning callbacks",
+    body: "Returning yesterday's missed calls competes with today's clients, so some callers never hear back.",
   },
   {
-    icon: TrendingDown,
-    title: "Money lost from unconverted leads",
-    body: "Marketing spend rises, but the gap between enquiry and booked treatment widens.",
+    icon: CalendarOff,
+    title: "Weekends and holidays",
+    body: "The phone still rings on the days the clinic is closed.",
   },
 ];
 
 export default function Problem() {
   return (
-    <section id="problem" className="msb-section bg-[#faf9f6]" data-testid="problem-section">
+    <section id="problem" className="msb-section bg-[#faf9f6] scroll-mt-20" data-testid="problem-section">
       <div className="msb-container">
         <div className="max-w-3xl">
-          <div className="msb-eyebrow">The real bottleneck</div>
+          <div className="msb-eyebrow">The gap</div>
           <h2 className="msb-h2 mt-3 text-[#0f2540]">
-            Most med spas don't have a lead problem.
+            Your front desk can't pick up every call.
             <br />
-            <span className="text-[#888888]">They have a follow-up and booking problem.</span>
+            <span className="text-[#888888]">Some of those callers wanted to book.</span>
           </h2>
           <p className="msb-body mt-5">
-            Potential clients enquire, click ads, message on Instagram, visit
-            your website, and then disappear — because nobody follows up fast
-            enough, consistently enough, or professionally enough.
+            Calls come in after closing, during treatments and over lunch. When
+            nobody answers, the caller hears voicemail, and your team has no
+            record of what they wanted.
           </p>
         </div>
 

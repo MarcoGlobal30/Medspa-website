@@ -1,9 +1,13 @@
-import { Mail } from "lucide-react";
+import { Mail, PhoneCall } from "lucide-react";
 import { trackEvent } from "@/lib/scroll";
-import { openBooking } from "@/lib/booking";
+import { openBooking, openTestCall } from "@/lib/booking";
+
+export const TEST_CALL_LABEL = "Get a free after-hours test call";
 
 /**
- * Single CTA = "Book a call" → opens an email to hello@medspabookings.co.
+ * Calls to action. Both open an email to hello@medspabookings.co.
+ * - default: one "Book a call" button (label can be overridden)
+ * - withTestCall: the free test call as the main button, "Book a call" second
  */
 export default function DualCTA({
   variant = "light",
@@ -11,27 +15,51 @@ export default function DualCTA({
   align = "start",
   source = "unknown",
   label = "Book a call",
+  withTestCall = false,
+  stacked = false,
 }) {
-  const onBook = (e) => {
-    e?.preventDefault?.();
-    trackEvent("cta_click", { source, label, target: "email" });
+  const onBook = () => {
+    trackEvent("cta_click", { source, label, target: "email_book_call" });
     openBooking(source);
+  };
+  const onTestCall = () => {
+    trackEvent("cta_click", { source, label: TEST_CALL_LABEL, target: "email_test_call" });
+    openTestCall(source);
   };
 
   const sizeCls = size === "lg" ? "px-8 py-4 text-base" : "px-7 py-3.5 text-sm md:text-base";
   const wrapAlign = align === "center" ? "justify-center" : "justify-start";
+  const base =
+    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200";
 
   const primaryCls =
     variant === "dark"
       ? "bg-[#d4af37] text-white shadow-[0_8px_24px_rgba(212,175,55,0.4)] hover:bg-[#b8962e]"
       : "bg-[#0f2540] text-white shadow-[0_10px_28px_rgba(15,37,64,0.28)] hover:bg-[#1a3357]";
+  const secondaryCls =
+    variant === "dark"
+      ? "border border-white/25 text-white hover:bg-white/10"
+      : "border border-[#0f2540]/20 text-[#0f2540] hover:bg-[#0f2540]/5";
 
   return (
-    <div className={`flex flex-col sm:flex-row items-stretch sm:items-center gap-3 ${wrapAlign}`}>
+    <div
+      className={`flex flex-col ${stacked ? "" : "sm:flex-row sm:items-center"} items-stretch gap-3 ${wrapAlign}`}
+    >
+      {withTestCall && (
+        <button
+          type="button"
+          onClick={onTestCall}
+          className={`${base} hover:-translate-y-[1px] ${primaryCls} ${sizeCls}`}
+          data-testid={`cta-test-call-${source}`}
+        >
+          <PhoneCall className="h-4 w-4" />
+          {TEST_CALL_LABEL}
+        </button>
+      )}
       <button
         type="button"
         onClick={onBook}
-        className={`inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 hover:-translate-y-[1px] ${primaryCls} ${sizeCls}`}
+        className={`${base} ${withTestCall ? secondaryCls : `hover:-translate-y-[1px] ${primaryCls}`} ${sizeCls}`}
         data-testid={`dual-cta-primary-${source}`}
       >
         <Mail className="h-4 w-4" />

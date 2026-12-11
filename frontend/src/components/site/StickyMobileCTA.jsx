@@ -1,11 +1,11 @@
-import { CalendarDays, ArrowRight } from "lucide-react";
+import { PhoneCall, ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/scroll";
-import { openBooking } from "@/lib/booking";
+import { openTestCall } from "@/lib/booking";
 
 export default function StickyMobileCTA() {
   const onClick = () => {
-    trackEvent("cta_click", { source: "sticky_mobile", label: "Book a call", target: "email" });
-    openBooking("sticky_mobile");
+    trackEvent("cta_click", { source: "sticky_mobile", label: "Get a free test call", target: "email_test_call" });
+    openTestCall("sticky_mobile");
   };
   return (
     <div
@@ -18,8 +18,8 @@ export default function StickyMobileCTA() {
         className="w-full flex items-center justify-center gap-2 bg-[#0f2540] text-white rounded-2xl py-4 font-medium text-sm shadow-[0_18px_40px_rgba(15,37,64,0.45)]"
         data-testid="sticky-mobile-cta"
       >
-        <CalendarDays className="h-4 w-4" />
-        Book a call
+        <PhoneCall className="h-4 w-4" />
+        Get a free test call
         <ArrowRight className="h-4 w-4" />
       </button>
     </div>

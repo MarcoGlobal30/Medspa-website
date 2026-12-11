@@ -44,15 +44,16 @@ export default function Hero() {
             </p>
 
             <div className="mt-8">
-              <DualCTA source="hero" size="lg" />
+              <DualCTA source="hero" size="lg" withTestCall />
             </div>
 
             <p className="mt-5 text-sm text-[#888888] max-w-xl">
-              Or email{" "}
+              The test call is free: one call to your public line, with your
+              permission, and no access to your systems. Prefer email? Write to{" "}
               <a href={`mailto:${BOOKING_EMAIL}`} className="underline text-[#0f2540]">
                 {BOOKING_EMAIL}
               </a>
-              . We're new and taking on founding clients.
+              .
             </p>
 
             {/* Trust badges */}

@@ -5,32 +5,52 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const FAQS = [
+export const FAQS = [
   {
-    q: "Do you run ads?",
-    a: "We can support ad campaigns, but the core system focuses on capture, follow-up, CRM, and appointment conversion. Ads perform better when the system behind them is solid.",
+    q: "What does the AI receptionist do?",
+    a: "It answers the calls your team can't take, including calls after closing. It asks what the caller wants to book, takes the request and texts the caller a confirmation.",
   },
   {
-    q: "Is this only for med spas?",
-    a: "It is built mainly for med spas, aesthetic clinics, injectors, laser clinics, wellness clinics, and cosmetic providers.",
+    q: "Does it replace my front desk?",
+    a: "No. Your team keeps answering the phone as they do now. The receptionist takes the calls they miss.",
   },
   {
-    q: "How fast can the system be launched?",
+    q: "We already have a CRM or missed-call text-back. Do we need this?",
+    a: "Keep what you have. A text-back tool sends a message after a call is missed; the receptionist answers while the caller is still on the line. If your current setup already answers calls at 8 pm, you may not need us, and we'll tell you so.",
+  },
+  {
+    q: "Who owns the accounts?",
+    a: "Your clinic. The voice AI, phone number and calendar accounts are created in your clinic's name.",
+  },
+  {
+    q: "What is the free test call?",
+    a: "With your permission, we call your public line once after hours and send you a one-page note on what happened. It documents a single test of your after-hours phone experience. It is not an audit, and it costs nothing.",
+  },
+  {
+    q: "How long does setup take?",
     a: "It depends on your phone setup and booking requirements. We agree a timeline with you on the call, before any work starts.",
   },
   {
-    q: "Do you guarantee bookings?",
-    a: "No responsible company should guarantee exact bookings without knowing traffic, offer, location, and clinic quality. We build and optimize the system designed to improve conversion — and we're transparent about the levers.",
+    q: "What is the full MedSpaBookings system?",
+    a: "It is the upgrade: the receptionist plus a landing page, CRM pipeline, follow-up messages, reminders and reporting. It is available once your receptionist is live.",
   },
   {
-    q: "What happens on the call?",
-    a: "We review your current booking process, identify leaks, and show what system would fit your clinic. No pressure, no scripted pitch — just a clear look at what's working and what's leaking.",
+    q: "Who else uses it?",
+    a: "We're new, and we won't claim client results we haven't earned. The first clinics we work with are founding clients.",
+  },
+  {
+    q: "Do you guarantee bookings?",
+    a: "No. We set up the system and show you how it handles your calls. We don't promise bookings, revenue or a return on investment.",
+  },
+  {
+    q: "What does it cost?",
+    a: "We cover pricing on the call.",
   },
 ];
 
 export default function FAQ() {
   return (
-    <section id="faq" className="msb-section bg-[#faf9f6]" data-testid="faq-section">
+    <section id="faq" className="msb-section bg-white scroll-mt-20" data-testid="faq-section">
       <div className="msb-container">
         <div className="max-w-3xl mx-auto text-center">
           <div className="msb-eyebrow">Frequently asked</div>
