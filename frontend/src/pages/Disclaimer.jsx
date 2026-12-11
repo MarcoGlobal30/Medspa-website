@@ -51,14 +51,14 @@ export default function Disclaimer() {
       <h2>External links</h2>
       <p>
         Our site may link to or embed third-party services (e.g.,
-        GoHighLevel / LeadConnector, Instagram, Resend). We are not responsible
+        Instagram, Facebook). We are not responsible
         for the content, availability, or policies of those external services.
       </p>
 
       <h2>Contact</h2>
       <p>
         For any questions about this disclaimer, email{" "}
-        <a href="mailto:admin@medspabookings.co">admin@medspabookings.co</a>.
+        <a href="mailto:hello@medspabookings.co">hello@medspabookings.co</a>.
       </p>
     </LegalLayout>
     </>

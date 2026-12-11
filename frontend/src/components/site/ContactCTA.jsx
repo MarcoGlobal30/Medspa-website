@@ -1,13 +1,6 @@
-import { Mail, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import DualCTA from "./DualCTA";
-import WhatsAppIcon from "./WhatsAppIcon";
-import { trackEvent } from "@/lib/scroll";
-
-const BRAND_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "admin@medspabookings.co";
-const BRAND_PHONE = process.env.REACT_APP_BRAND_PHONE || "+1 662 344 5067";
-const WHATSAPP_URL =
-  process.env.REACT_APP_WHATSAPP_URL ||
-  "https://wa.me/16623445067?text=Hi%20MedSpaBookings%2C%20I%20want%20a%20free%20booking%20leak%20audit.";
+import { BOOKING_EMAIL } from "@/lib/booking";
 
 export default function ContactCTA() {
   return (
@@ -19,53 +12,27 @@ export default function ContactCTA() {
         <div className="max-w-3xl mx-auto text-center">
           <div className="msb-eyebrow text-[#d4af37]">Ready when you are</div>
           <h2 className="font-[Outfit] text-3xl md:text-5xl font-semibold tracking-tight mt-3 leading-[1.1]">
-            Ready to Fix Your Booking System?
+            What Happens to Your After-Hours Calls?
           </h2>
           <p className="mt-5 text-base md:text-lg text-white/75 leading-relaxed">
-            Book a free strategy call and we'll review where your med spa is
-            losing potential appointments.
+            Book a call and we'll look at what a new client experiences when
+            they phone your med spa and nobody can answer.
           </p>
 
           <div className="mt-9 flex justify-center">
-            <DualCTA source="contact" variant="dark" align="center" size="lg" showChat />
+            <DualCTA source="contact" variant="dark" align="center" size="lg" />
           </div>
 
-          <div className="mt-10 inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-6 bg-white/5 border border-white/10 backdrop-blur rounded-2xl px-6 py-4">
+          <div className="mt-10 inline-flex items-center bg-white/5 border border-white/10 backdrop-blur rounded-2xl px-6 py-4">
             <a
-              href={`mailto:${BRAND_EMAIL}`}
+              href={`mailto:${BOOKING_EMAIL}`}
               className="flex items-center gap-2 text-white/85 hover:text-white text-sm md:text-base"
               data-testid="contact-cta-email"
             >
               <Mail className="h-4 w-4 text-[#d4af37]" />
-              {BRAND_EMAIL}
-            </a>
-            <span className="hidden sm:inline-block h-4 w-px bg-white/15" />
-            <a
-              href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}
-              className="flex items-center gap-2 text-white/85 hover:text-white text-sm md:text-base"
-              data-testid="contact-cta-phone"
-            >
-              <Phone className="h-4 w-4 text-[#d4af37]" />
-              {BRAND_PHONE}
-            </a>
-            <span className="hidden sm:inline-block h-4 w-px bg-white/15" />
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("whatsapp_click", { source: "contact_cta" })}
-              className="flex items-center gap-2 text-white/85 hover:text-white text-sm md:text-base"
-              data-testid="contact-cta-whatsapp"
-            >
-              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-              WhatsApp Us
+              {BOOKING_EMAIL}
             </a>
           </div>
-
-          <p className="mt-6 text-xs md:text-sm text-white/55">
-            Live chat available via the widget in the corner — replies within
-            minutes during business hours.
-          </p>
         </div>
       </div>
     </section>

@@ -58,8 +58,8 @@ export default function Terms() {
 
       <h2>6. Third-party services</h2>
       <p>
-        We rely on third-party providers (e.g., Resend, GoHighLevel /
-        LeadConnector) to deliver parts of our service. Their availability and
+        We rely on third-party providers (e.g., hosting, email, telephony, and
+        voice AI providers) to deliver parts of our service. Their availability and
         behaviour are beyond our direct control.
       </p>
 
@@ -86,8 +86,7 @@ export default function Terms() {
 
       <h2>10. Contact</h2>
       <p>
-        Email: <a href="mailto:admin@medspabookings.co">admin@medspabookings.co</a><br />
-        Phone: +1 662 344 5067
+        Email: <a href="mailto:hello@medspabookings.co">hello@medspabookings.co</a>
       </p>
     </LegalLayout>
     </>

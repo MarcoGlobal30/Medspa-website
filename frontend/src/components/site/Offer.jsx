@@ -11,7 +11,6 @@ const INCLUDES = [
   "Missed-call text-back",
   "Calendar integration",
   "Dashboard reporting",
-  "14-day launch roadmap",
 ];
 
 export default function Offer() {

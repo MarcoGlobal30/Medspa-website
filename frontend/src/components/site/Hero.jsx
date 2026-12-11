@@ -2,11 +2,11 @@ import {
   CheckCircle2,
   MessageSquare,
   CalendarCheck,
-  RotateCw,
-  Sparkles,
+  PhoneMissed,
   Stethoscope,
 } from "lucide-react";
 import DualCTA from "./DualCTA";
+import { BOOKING_EMAIL } from "@/lib/booking";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1759262151080-e05ba1c6294f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwyfHxtZWRpY2FsJTIwYWVzdGhldGljJTIwY2xpbmljJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzc3NzA1MDk1fDA&ixlib=rb-4.1.0&q=85";
@@ -30,17 +30,17 @@ export default function Hero() {
             </div>
 
             <h1 className="msb-h1 mt-6 text-[#0f2540]">
-              Fill Your Med Spa Calendar With{" "}
+              An AI Receptionist for Your Med Spa's Missed and{" "}
               <span className="relative inline-block">
-                <span className="relative z-10">High-Intent Appointments</span>
+                <span className="relative z-10">After-Hours Calls</span>
                 <span className="absolute left-0 right-0 bottom-1 h-3 bg-[#eedea8]/70 -z-0 rounded" />
               </span>
             </h1>
 
-            <p className="msb-body mt-6 max-w-2xl">
-              MedSpa Bookings helps aesthetic clinics attract, qualify, follow
-              up with, and book more treatment-ready clients using a premium
-              appointment-generation and automation system.
+            <p className="msb-body mt-6 max-w-2xl" data-testid="hero-offer-line">
+              We set up a done-for-you AI receptionist that answers the calls
+              your front desk can't, takes the booking request, and texts the
+              caller a confirmation.
             </p>
 
             <div className="mt-8">
@@ -48,19 +48,21 @@ export default function Hero() {
             </div>
 
             <p className="mt-5 text-sm text-[#888888] max-w-xl">
-              Built for med spas, injectors, aesthetic clinics, laser clinics,
-              and wellness providers.
+              Or email{" "}
+              <a href={`mailto:${BOOKING_EMAIL}`} className="underline text-[#0f2540]">
+                {BOOKING_EMAIL}
+              </a>
+              . We're new and taking on founding clients.
             </p>
 
             {/* Trust badges */}
             <div className="mt-8 flex flex-wrap gap-2" data-testid="hero-trust-badges">
               {[
-                "Lead Generation",
-                "AI Follow-Up",
-                "Booking Automation",
-                "CRM Pipeline",
-                "Missed-Call Text Back",
-                "Reputation Flows",
+                "Answers Missed Calls",
+                "After-Hours Coverage",
+                "Takes Booking Requests",
+                "Confirmation Text",
+                "Accounts in Your Clinic's Name",
               ].map((b) => (
                 <span
                   key={b}
@@ -92,22 +94,16 @@ export default function Hero() {
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[#d4af37] msb-pulse" />
-                  <span className="text-xs uppercase tracking-wider text-[#888]">Lead Pipeline</span>
+                  <span className="text-xs uppercase tracking-wider text-[#888]">How a call is handled</span>
                 </div>
-                <span className="text-[10px] font-medium text-[#d4af37]">LIVE</span>
+                <span className="text-[10px] font-medium text-[#d4af37]">EXAMPLE</span>
               </div>
 
               <div className="space-y-2.5">
-                <Row icon={<MessageSquare className="h-4 w-4" />} title="New Lead" meta="Instagram DM · 2 min ago" tone="light" />
-                <Row icon={<RotateCw className="h-4 w-4" />} title="Follow-Up Sent" meta="SMS automation · delivered" tone="card" />
-                <Row icon={<CalendarCheck className="h-4 w-4" />} title="Booked Consultation" meta="Botox · Tue 3:30 PM" tone="dark" badge />
-                <Row icon={<CheckCircle2 className="h-4 w-4" />} title="Reactivation" meta="Old lead replied" tone="warm" />
-              </div>
-
-              <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                <Stat label="Replied" value="92%" />
-                <Stat label="Booked" value="38%" />
-                <Stat label="No-show" value="-41%" />
+                <Row icon={<PhoneMissed className="h-4 w-4" />} title="Call comes in after closing" meta="Front desk has gone home" tone="light" />
+                <Row icon={<MessageSquare className="h-4 w-4" />} title="AI receptionist answers" meta="Greets the caller for your clinic" tone="card" />
+                <Row icon={<CalendarCheck className="h-4 w-4" />} title="Booking request taken" meta="Passed to your team" tone="dark" />
+                <Row icon={<CheckCircle2 className="h-4 w-4" />} title="Confirmation text sent" meta="Caller knows what happens next" tone="warm" />
               </div>
             </div>
           </div>
@@ -117,7 +113,7 @@ export default function Hero() {
   );
 }
 
-const Row = ({ icon, title, meta, tone, badge }) => {
+const Row = ({ icon, title, meta, tone }) => {
   const toneCls = {
     light: "bg-[#faf9f6] text-[#0f2540]",
     card: "bg-white border border-[#eedea8]/50 text-[#0f2540]",
@@ -138,18 +134,7 @@ const Row = ({ icon, title, meta, tone, badge }) => {
         <div className="text-sm font-medium leading-tight">{title}</div>
         <div className={`text-[11px] mt-0.5 ${isDark ? "text-white/70" : "text-[#888]"}`}>{meta}</div>
       </div>
-      {badge && (
-        <span className="text-[10px] uppercase tracking-wider bg-[#d4af37] text-white px-2 py-0.5 rounded-full">
-          Won
-        </span>
-      )}
     </div>
   );
 };
 
-const Stat = ({ label, value }) => (
-  <div className="rounded-lg bg-[#faf9f6] py-2">
-    <div className="font-[Outfit] text-base font-semibold text-[#0f2540]">{value}</div>
-    <div className="text-[10px] uppercase tracking-wider text-[#888]">{label}</div>
-  </div>
-);

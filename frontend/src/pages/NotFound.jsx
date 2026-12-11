@@ -6,7 +6,7 @@ import { trackEvent } from "@/lib/scroll";
 
 export default function NotFound() {
   const onBook = () => {
-    trackEvent("cta_click", { source: "404", label: "Book Free Strategy Call", target: "booking_calendar" });
+    trackEvent("cta_click", { source: "404", label: "Book a call", target: "email" });
     openBooking("404");
   };
   return (
@@ -46,7 +46,7 @@ export default function NotFound() {
               data-testid="notfound-book"
             >
               <CalendarDays className="h-4 w-4" />
-              Book Free Strategy Call
+              Book a call
             </button>
           </div>
         </div>

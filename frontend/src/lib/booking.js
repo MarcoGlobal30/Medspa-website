@@ -1,12 +1,11 @@
 /**
- * Global opener for the GoHighLevel "Free Med Spa Growth Audit" booking calendar.
- * The <BookingModal /> is mounted once at the app root and listens for this event.
- * This is the PRIMARY conversion path. The LeadConnector chat widget is secondary.
+ * "Book a call" opens an email to the MedSpaBookings mailbox.
+ * The site is fully static: no calendar embed, no chat widget, no backend.
  */
-export const BOOKING_URL = process.env.REACT_APP_BOOKING_URL;
-export const BOOKING_EVENT = "msb:open-booking";
+export const BOOKING_EMAIL = "hello@medspabookings.co";
+export const BOOKING_HREF = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent("Book a call")}`;
 
-export function openBooking(source = "unknown") {
+export function openBooking() {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent(BOOKING_EVENT, { detail: { source } }));
+  window.location.href = BOOKING_HREF;
 }

@@ -4,7 +4,7 @@ import { openBooking } from "@/lib/booking";
 
 export default function StickyMobileCTA() {
   const onClick = () => {
-    trackEvent("cta_click", { source: "sticky_mobile", label: "Book Free Strategy Call", target: "booking_calendar" });
+    trackEvent("cta_click", { source: "sticky_mobile", label: "Book a call", target: "email" });
     openBooking("sticky_mobile");
   };
   return (
@@ -19,7 +19,7 @@ export default function StickyMobileCTA() {
         data-testid="sticky-mobile-cta"
       >
         <CalendarDays className="h-4 w-4" />
-        Book Free Strategy Call
+        Book a call
         <ArrowRight className="h-4 w-4" />
       </button>
     </div>
