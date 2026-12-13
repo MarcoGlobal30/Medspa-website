@@ -33,7 +33,7 @@ export default function LegalLayout({ title, eyebrow, lastUpdated, children }) {
             {title}
           </h1>
           {lastUpdated && (
-            <div className="mt-3 text-sm text-[#888]">Last updated: {lastUpdated}</div>
+            <div className="mt-3 text-sm text-[#6b6b6b]">Last updated: {lastUpdated}</div>
           )}
           <article className="prose prose-slate mt-10 max-w-none">
             {children}

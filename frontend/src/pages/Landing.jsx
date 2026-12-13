@@ -25,10 +25,6 @@ const JSON_LD = [
     url: SITE_URL,
     logo: `${SITE_URL}/favicon-32x32.png`,
     email: "hello@medspabookings.co",
-    sameAs: [
-      "https://www.instagram.com/medspabookings.co_",
-      "https://www.facebook.com/share/18eQnoUs82/",
-    ],
   },
   {
     "@context": "https://schema.org",
@@ -65,20 +61,23 @@ const JSON_LD = [
 ];
 
 export default function Landing() {
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
 
   // Scroll to the section named in the URL (e.g. /#receptionist).
   useEffect(() => {
-    if (!hash) return;
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
     const el = document.getElementById(hash.slice(1));
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [hash]);
+  }, [hash, key]);
 
   return (
     <main className="bg-white text-[#0f2540]" data-testid="landing-root">
       <Seo
         title="MedSpaBookings.co | AI Receptionist for U.S. Med Spas"
-        description="A done-for-you AI receptionist for U.S. med spas: it answers missed and after-hours calls, takes the booking request, and texts a confirmation. Upgrade to the full MedSpaBookings system once it is live."
+        description="A done-for-you AI receptionist for U.S. med spas: it answers missed and after-hours calls, takes the booking request, and texts a confirmation. Upgrade to the Full MedSpaBookings System once your receptionist is live."
         path="/"
         jsonLd={JSON_LD}
       />
@@ -92,7 +91,7 @@ export default function Landing() {
       <Trust />
       <FAQ />
       <ContactCTA />
-      <Footer />
+      <Footer stickyPad />
       <StickyMobileCTA />
     </main>
   );

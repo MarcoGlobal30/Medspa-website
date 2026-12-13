@@ -28,10 +28,10 @@ export const FAQS = [
   },
   {
     q: "How long does setup take?",
-    a: "It depends on your phone setup and booking requirements. We agree a timeline with you on the call, before any work starts.",
+    a: "It depends on your phone setup and booking requirements. We agree on a timeline with you on the call, before any work starts.",
   },
   {
-    q: "What is the full MedSpaBookings system?",
+    q: "What is the Full MedSpaBookings System?",
     a: "It is the upgrade: the receptionist plus a landing page, CRM pipeline, follow-up messages, reminders and reporting. It is available once your receptionist is live.",
   },
   {

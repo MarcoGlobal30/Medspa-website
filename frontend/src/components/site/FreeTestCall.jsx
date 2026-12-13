@@ -19,8 +19,8 @@ export default function FreeTestCall() {
   return (
     <section id="test-call" className="msb-section bg-white scroll-mt-20" data-testid="test-call-section">
       <div className="msb-container">
-        <div className="grid md:grid-cols-12 gap-10 md:gap-14 items-center">
-          <div className="md:col-span-7">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-7">
             <div className="msb-eyebrow">Free, before you decide anything</div>
             <h2 className="msb-h2 mt-3 text-[#0f2540]">
               Find Out What a New Client Hears
@@ -46,7 +46,7 @@ export default function FreeTestCall() {
             </div>
           </div>
 
-          <div className="md:col-span-5">
+          <div className="lg:col-span-5">
             <div
               className="rounded-[2rem] bg-[#faf9f6] border border-[#eedea8]/70 p-8 md:p-9 shadow-[0_30px_80px_-30px_rgba(15,37,64,0.18)]"
               data-testid="test-call-note"
@@ -64,7 +64,7 @@ export default function FreeTestCall() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-6 pt-5 border-t border-[#eedea8]/70 text-sm text-[#888] leading-relaxed">
+              <p className="mt-6 pt-5 border-t border-[#eedea8]/70 text-sm text-[#6b6b6b] leading-relaxed">
                 The note documents a single test of your after-hours phone
                 experience. It is not an audit.
               </p>

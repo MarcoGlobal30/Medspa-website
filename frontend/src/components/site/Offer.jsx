@@ -13,13 +13,13 @@ const RECEPTIONIST = [
 
 const FULL_SYSTEM = [
   { name: "Everything in the AI Receptionist", detail: "Your receptionist keeps answering calls as part of the system." },
-  { name: "Landing page and lead form", detail: "A page for your clinic where new enquiries leave their details." },
-  { name: "CRM pipeline", detail: "One board showing every enquiry, from new to booked." },
-  { name: "AI-assisted follow-up", detail: "SMS and email messages to enquiries that haven't booked yet." },
+  { name: "Landing page and lead form", detail: "A page for your clinic where new inquiries leave their details." },
+  { name: "CRM pipeline", detail: "One board showing every inquiry, from new to booked." },
+  { name: "AI-assisted follow-up", detail: "SMS and email messages to inquiries that haven't booked yet." },
   { name: "Appointment reminders", detail: "Reminder messages before each appointment." },
   { name: "Missed-call text-back", detail: "A text to the caller after a missed call." },
   { name: "Calendar integration", detail: "Bookings connected to your clinic's calendar." },
-  { name: "Dashboard reporting", detail: "A view of where enquiries come from and what happens to them." },
+  { name: "Dashboard reporting", detail: "A view of where inquiries come from and what happens to them." },
 ];
 
 function Item({ name, detail, dark }) {
@@ -83,7 +83,7 @@ export default function Offer() {
               after-hours calls, takes the booking request and texts a
               confirmation.
             </p>
-            <div className="mt-7 pt-6 border-t border-[#eedea8]/70 text-xs uppercase tracking-[0.18em] text-[#888] font-medium">
+            <div className="mt-7 pt-6 border-t border-[#eedea8]/70 text-xs uppercase tracking-[0.18em] text-[#6b6b6b] font-medium">
               What's included
             </div>
             <ul className="mt-5 space-y-5 flex-1">
@@ -132,7 +132,7 @@ export default function Offer() {
           </div>
         </div>
 
-        <p className="mt-8 text-sm text-[#888] leading-relaxed max-w-3xl">
+        <p className="mt-8 text-sm text-[#6b6b6b] leading-relaxed max-w-3xl">
           We cover pricing on the call. We don't promise bookings or revenue;
           we set up the system and show you how it handles your calls.
         </p>

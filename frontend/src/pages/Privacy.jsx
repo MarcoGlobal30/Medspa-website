@@ -22,8 +22,8 @@ export default function Privacy() {
         <ul>
           <li>
             <strong>Direct communications:</strong> Information you send to{" "}
-            <a href="mailto:hello@medspabookings.co">hello@medspabookings.co</a>{" "}
-            or through our social channels, such as your name, email address,
+            <a href="mailto:hello@medspabookings.co">hello@medspabookings.co</a>,
+            such as your name, email address,
             clinic name, and the content of your message.
           </li>
           <li>
@@ -40,7 +40,7 @@ export default function Privacy() {
 
         <h2>2. How we use your information</h2>
         <ul>
-          <li>To respond to enquiries you send by email or social channels.</li>
+          <li>To respond to inquiries you send by email.</li>
           <li>To arrange and follow up on a call you have asked for.</li>
           <li>To comply with applicable legal obligations.</li>
         </ul>
@@ -66,13 +66,13 @@ export default function Privacy() {
         <p>
           We use third parties to operate our website and communicate with you,
           including GitHub Pages (website hosting), Google Workspace (email),
-          and Google Fonts (web fonts). Each processes data under its own
+          Google Fonts (web fonts), and Unsplash (the homepage photo). Each processes data under its own
           privacy policy.
         </p>
 
         <h2>6. Data retention</h2>
         <p>
-          We retain enquiry information only as long as needed to provide our
+          We retain inquiry information only as long as needed to provide our
           service and meet legal or business requirements. You may request
           deletion of your data at any time by emailing{" "}
           <a href="mailto:hello@medspabookings.co">hello@medspabookings.co</a>.
