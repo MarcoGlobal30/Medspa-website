@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import { Home, CalendarDays } from "lucide-react";
 import Seo from "@/components/site/Seo";
-import { openBooking } from "@/lib/booking";
+import { openBooking, BOOKING_TARGET } from "@/lib/booking";
 import { trackEvent } from "@/lib/scroll";
 
 export default function NotFound() {
   const onBook = () => {
-    trackEvent("cta_click", { source: "404", label: "Book a call", target: "email" });
+    trackEvent("cta_click", { source: "404", label: "Book a call", target: BOOKING_TARGET });
     openBooking("404");
   };
   return (

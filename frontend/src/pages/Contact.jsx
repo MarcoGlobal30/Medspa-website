@@ -1,14 +1,31 @@
 import { Link } from "react-router-dom";
-import { Sparkles, Mail, MessageCircle, MapPin, ArrowLeft } from "lucide-react";
+import { Sparkles, Mail, MessageCircle, MapPin, ArrowLeft, CalendarDays } from "lucide-react";
 import DualCTA from "@/components/site/DualCTA";
 import Footer from "@/components/site/Footer";
 import Seo from "@/components/site/Seo";
 import { trackEvent } from "@/lib/scroll";
-import { WHATSAPP_DISPLAY, WHATSAPP_HREF } from "@/lib/booking";
+import {
+  WHATSAPP_DISPLAY,
+  WHATSAPP_HREF,
+  CALENDAR_BOOKING_URL,
+  HAS_CALENDAR_BOOKING,
+} from "@/lib/booking";
 
 const BRAND_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "hello@medspabookings.co";
 
+const CALENDAR_CHANNEL = {
+  key: "calendar",
+  label: "Book a call",
+  value: "Pick a time on our calendar",
+  href: CALENDAR_BOOKING_URL,
+  external: true,
+  accent: "#0f2540",
+  icon: (cls) => <CalendarDays className={cls} />,
+  testid: "contact-card-calendar",
+};
+
 const CHANNELS = [
+  ...(HAS_CALENDAR_BOOKING ? [CALENDAR_CHANNEL] : []),
   {
     key: "email",
     label: "Email",
@@ -63,7 +80,9 @@ export default function Contact() {
               Let's talk about your missed calls.
             </h1>
             <p className="msb-body mt-5">
-              Email us to book a call, or message us on WhatsApp. Every message goes to the founder.
+              {HAS_CALENDAR_BOOKING
+                ? "Pick a time on our calendar, email us, or message us on WhatsApp. Every call and message goes to the founder."
+                : "Email us to book a call, or message us on WhatsApp. Every message goes to the founder."}
             </p>
             <div className="mt-9 flex justify-center">
               <DualCTA source="contact_page" align="center" size="lg" />
@@ -72,7 +91,9 @@ export default function Contact() {
 
           {/* Channel grid */}
           <div
-            className="mt-16 max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4"
+            className={`mt-16 mx-auto grid grid-cols-1 gap-4 ${
+              HAS_CALENDAR_BOOKING ? "max-w-4xl sm:grid-cols-3" : "max-w-2xl sm:grid-cols-2"
+            }`}
             data-testid="contact-channels-grid"
           >
             {CHANNELS.map((c) => (

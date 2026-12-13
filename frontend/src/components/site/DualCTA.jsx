@@ -1,11 +1,13 @@
-import { Mail, PhoneCall } from "lucide-react";
+import { CalendarDays, Mail, PhoneCall } from "lucide-react";
 import { trackEvent } from "@/lib/scroll";
-import { openBooking, openTestCall } from "@/lib/booking";
+import { openBooking, openTestCall, BOOKING_TARGET, HAS_CALENDAR_BOOKING } from "@/lib/booking";
 
 export const TEST_CALL_LABEL = "Get a free after-hours test call";
 
 /**
- * Calls to action. Both open an email to hello@medspabookings.co.
+ * Calls to action. "Book a call" opens the Google Calendar booking page when
+ * one is set in lib/booking.js, otherwise an email to hello@medspabookings.co.
+ * The free test call always opens an email.
  * - default: one "Book a call" button (label can be overridden)
  * - withTestCall: the free test call as the main button, "Book a call" second
  */
@@ -19,7 +21,7 @@ export default function DualCTA({
   stacked = false,
 }) {
   const onBook = () => {
-    trackEvent("cta_click", { source, label, target: "email_book_call" });
+    trackEvent("cta_click", { source, label, target: `${BOOKING_TARGET}_book_call` });
     openBooking(source);
   };
   const onTestCall = () => {
@@ -62,7 +64,7 @@ export default function DualCTA({
         className={`${base} ${withTestCall ? secondaryCls : `hover:-translate-y-[1px] ${primaryCls}`} ${sizeCls}`}
         data-testid={`dual-cta-primary-${source}`}
       >
-        <Mail className="h-4 w-4" />
+        {HAS_CALENDAR_BOOKING ? <CalendarDays className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
         {label}
       </button>
     </div>

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Sparkles, Menu, X } from "lucide-react";
 import { trackEvent } from "@/lib/scroll";
-import { openBooking } from "@/lib/booking";
+import { openBooking, BOOKING_TARGET } from "@/lib/booking";
 
 const NAV = [
   { label: "Home", href: "/", anchor: null },
@@ -30,7 +30,7 @@ export default function Header() {
   }, [location.key]);
 
   const onBookClick = () => {
-    trackEvent("cta_click", { source: "header", label: "Book a call", target: "email" });
+    trackEvent("cta_click", { source: "header", label: "Book a call", target: BOOKING_TARGET });
     openBooking("header");
   };
 

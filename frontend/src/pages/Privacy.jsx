@@ -1,5 +1,6 @@
 import LegalLayout from "@/components/site/LegalLayout";
 import Seo from "@/components/site/Seo";
+import { HAS_CALENDAR_BOOKING } from "@/lib/booking";
 
 export default function Privacy() {
   return (
@@ -34,9 +35,17 @@ export default function Privacy() {
           </li>
         </ul>
         <p>
-          This website has no contact form, no chat widget, and no booking
-          calendar, and it does not run analytics or advertising trackers.
+          This website has no contact form, no chat widget, and no embedded
+          booking calendar, and it does not run analytics or advertising
+          trackers.
         </p>
+        {HAS_CALENDAR_BOOKING && (
+          <p>
+            The "Book a call" button opens a Google Calendar booking page in a
+            new tab. The name, email address and time you enter there are
+            processed by Google and shared with us so we can hold the call.
+          </p>
+        )}
 
         <h2>2. How we use your information</h2>
         <ul>
@@ -65,7 +74,8 @@ export default function Privacy() {
         <h2>5. Service providers</h2>
         <p>
           We use third parties to operate our website and communicate with you,
-          including GitHub Pages (website hosting), Google Workspace (email), WhatsApp (messages you choose to send us),
+          including GitHub Pages (website hosting), Google Workspace (email),
+          {HAS_CALENDAR_BOOKING ? " Google Calendar (call booking)," : ""} WhatsApp (messages you choose to send us),
           Google Fonts (web fonts), and Unsplash (the homepage photo). Each processes data under its own
           privacy policy.
         </p>
