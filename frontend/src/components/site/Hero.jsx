@@ -6,7 +6,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import DualCTA from "./DualCTA";
-import { BOOKING_EMAIL } from "@/lib/booking";
+import { BOOKING_EMAIL, WHATSAPP_HREF } from "@/lib/booking";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1759262151080-e05ba1c6294f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwyfHxtZWRpY2FsJTIwYWVzdGhldGljJTIwY2xpbmljJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzc3NzA1MDk1fDA&ixlib=rb-4.1.0&q=80&w=1200&auto=format";
@@ -47,11 +47,21 @@ export default function Hero() {
               <DualCTA source="hero" size="lg" withTestCall />
             </div>
 
-            <p className="mt-5 text-sm text-[#888888] max-w-xl">
+            <p className="mt-5 text-sm text-[#6b6b6b] max-w-xl">
               The test call is free: one call to your public line, with your
-              permission, and no access to your systems. Prefer email? Write to{" "}
+              permission, and no access to your systems. Prefer to write? Email{" "}
               <a href={`mailto:${BOOKING_EMAIL}`} className="underline text-[#0f2540]">
                 {BOOKING_EMAIL}
+              </a>{" "}
+              or{" "}
+              <a
+                href={WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline text-[#0f2540]"
+                data-testid="hero-whatsapp"
+              >
+                message us on WhatsApp
               </a>
               .
             </p>
