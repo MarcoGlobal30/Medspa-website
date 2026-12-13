@@ -13,13 +13,13 @@ export default function Trust() {
   return (
     <section id="trust" className="msb-section bg-[#faf9f6] scroll-mt-20" data-testid="trust-section">
       <div className="msb-container">
-        <div className="grid md:grid-cols-12 gap-10 md:gap-14 items-start">
-          <div className="md:col-span-5">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5">
             <div className="msb-eyebrow">What to expect</div>
             <h2 className="msb-h2 mt-3 text-[#0f2540]">
               We're New,
               <br />
-              <span className="text-[#888]">and We Say So.</span>
+              <span className="text-[#6b6b6b]">and We Say So.</span>
             </h2>
             <p className="msb-body mt-5">
               MedSpaBookings has no client results to show yet. The first
@@ -32,7 +32,7 @@ export default function Trust() {
             </div>
           </div>
 
-          <div className="md:col-span-7">
+          <div className="lg:col-span-7">
             <ul className="grid sm:grid-cols-2 gap-4">
               {POINTS.map((p) => (
                 <li

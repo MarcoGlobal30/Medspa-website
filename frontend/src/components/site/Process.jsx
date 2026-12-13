@@ -17,7 +17,7 @@ const STEPS = [
   {
     num: "04",
     title: "Go Live, Then Upgrade if You Want",
-    body: "The receptionist starts answering your missed and after-hours calls. The full MedSpaBookings system is available once it is running.",
+    body: "The receptionist starts answering your missed and after-hours calls. The Full MedSpaBookings System is available once it is running.",
   },
 ];
 

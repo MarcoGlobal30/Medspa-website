@@ -27,8 +27,8 @@ export default function NotFound() {
             This page took an unscheduled break.
           </h1>
           <p className="mt-4 text-white/70 leading-relaxed">
-            The page you're looking for doesn't exist or has moved. Let's get you
-            back to filling your calendar.
+            The page you're looking for doesn't exist or has moved. Head back
+            to the homepage.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <Link
@@ -42,7 +42,7 @@ export default function NotFound() {
             <button
               type="button"
               onClick={onBook}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d4af37] text-white px-6 py-3.5 font-medium hover:bg-[#b8962e] transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d4af37] text-[#0f2540] px-6 py-3.5 font-medium hover:bg-[#b8962e] transition-colors"
               data-testid="notfound-book"
             >
               <CalendarDays className="h-4 w-4" />

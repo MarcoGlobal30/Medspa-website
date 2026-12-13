@@ -34,7 +34,7 @@ export default function DualCTA({
 
   const primaryCls =
     variant === "dark"
-      ? "bg-[#d4af37] text-white shadow-[0_8px_24px_rgba(212,175,55,0.4)] hover:bg-[#b8962e]"
+      ? "bg-[#d4af37] text-[#0f2540] shadow-[0_8px_24px_rgba(212,175,55,0.4)] hover:bg-[#b8962e]"
       : "bg-[#0f2540] text-white shadow-[0_10px_28px_rgba(15,37,64,0.28)] hover:bg-[#1a3357]";
   const secondaryCls =
     variant === "dark"
@@ -43,7 +43,7 @@ export default function DualCTA({
 
   return (
     <div
-      className={`flex flex-col ${stacked ? "" : "sm:flex-row sm:items-center"} items-stretch gap-3 ${wrapAlign}`}
+      className={`flex flex-col ${stacked ? "" : "sm:flex-row sm:flex-wrap sm:items-center"} items-stretch gap-3 ${wrapAlign}`}
     >
       {withTestCall && (
         <button

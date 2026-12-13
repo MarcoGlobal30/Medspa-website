@@ -6,14 +6,15 @@ export default function Disclaimer() {
     <>
       <Seo
         title="Disclaimer — MedSpaBookings.co"
-        description="MedSpaBookings.co is not a medical provider. We provide marketing, automation, CRM, and appointment-support services for clinics."
+        description="MedSpaBookings.co is not a medical provider. We provide AI receptionist, automation, and appointment-support services for clinics."
         path="/disclaimer"
       />
-      <LegalLayout title="Disclaimer" eyebrow="Legal" lastUpdated="February 2026">
+      <LegalLayout title="Disclaimer" eyebrow="Legal" lastUpdated="December 2026">
       <p>
         <strong>
-          This site is not a medical provider. We provide marketing,
-          automation, CRM, and appointment-support services for clinics.
+          MedSpaBookings is not a medical provider. We provide AI
+          receptionist, automation, and appointment-support services for
+          clinics.
         </strong>
       </p>
 
@@ -27,10 +28,10 @@ export default function Disclaimer() {
 
       <h2>No income or booking guarantees</h2>
       <p>
-        MedSpa Bookings does not promise specific numbers of appointments,
-        revenue, or growth. Marketing and automation outcomes depend on many
-        variables outside our control (traffic, offer, market, clinic
-        operations, follow-through, and external conditions).
+        MedSpaBookings does not promise specific numbers of appointments,
+        revenue, or growth. Outcomes depend on factors outside our control,
+        such as call volume and how your clinic follows up on booking
+        requests.
       </p>
 
       <h2>No fake testimonials or case studies</h2>
@@ -42,7 +43,7 @@ export default function Disclaimer() {
 
       <h2>Compliance</h2>
       <p>
-        Clinics using messaging systems built or supported by MedSpa Bookings
+        Clinics using messaging systems built or supported by MedSpaBookings
         are responsible for obtaining proper patient consent, providing
         opt-out options, and complying with applicable laws (e.g., TCPA, A2P
         10DLC, HIPAA where applicable, and state regulations).
@@ -50,8 +51,7 @@ export default function Disclaimer() {
 
       <h2>External links</h2>
       <p>
-        Our site may link to or embed third-party services (e.g.,
-        Instagram, Facebook). We are not responsible
+        Our site may link to third-party services. We are not responsible
         for the content, availability, or policies of those external services.
       </p>
 

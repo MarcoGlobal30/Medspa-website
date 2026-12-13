@@ -1,24 +1,19 @@
 import { Link } from "react-router-dom";
-import { Sparkles, Mail, Instagram, Facebook, Globe } from "lucide-react";
+import { Sparkles, Mail, MessageCircle, Globe } from "lucide-react";
+import { WHATSAPP_DISPLAY, WHATSAPP_HREF } from "@/lib/booking";
 import DualCTA from "./DualCTA";
 
 const FOOTER_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "hello@medspabookings.co";
-const INSTAGRAM_URL =
-  process.env.REACT_APP_INSTAGRAM_URL ||
-  "https://www.instagram.com/medspabookings.co_";
-const FACEBOOK_URL =
-  process.env.REACT_APP_FACEBOOK_URL ||
-  "https://www.facebook.com/share/18eQnoUs82/";
 
-export default function Footer() {
+export default function Footer({ stickyPad = false }) {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-[#08182b] text-white pb-20 md:pb-0" data-testid="site-footer">
+    <footer className={`bg-[#08182b] text-white ${stickyPad ? "pb-20 md:pb-0" : ""}`} data-testid="site-footer">
       <div className="border-b border-white/10">
         <div className="msb-container py-8">
           <p className="text-xs md:text-sm text-white/55 leading-relaxed max-w-4xl">
             <span className="text-white/80 font-medium">Disclaimer: </span>
-            This site is not a medical provider. We provide AI receptionist,
+            MedSpaBookings is not a medical provider. We provide AI receptionist,
             automation, and appointment-support services for clinics.
             Messaging systems should be used with proper patient consent,
             opt-out options, and compliant communication practices.
@@ -69,6 +64,18 @@ export default function Footer() {
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
+                  <MessageCircle className="h-4 w-4 text-[#d4af37]" />
+                  <a
+                    href={WHATSAPP_HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white"
+                    data-testid="footer-whatsapp"
+                  >
+                    WhatsApp {WHATSAPP_DISPLAY}
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
                   <Globe className="h-4 w-4 text-[#d4af37]" />
                   <a
                     href="https://medspabookings.co"
@@ -84,56 +91,27 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-4 md:col-start-9">
             <div className="msb-eyebrow text-white/50">Navigate</div>
-            <ul className="mt-4 space-y-3 text-white/75 text-sm">
-              <li><Link to="/" className="hover:text-white" data-testid="footer-link-home">Home</Link></li>
-              <li><a href="/#receptionist" className="hover:text-white" data-testid="footer-link-receptionist">AI Receptionist</a></li>
-              <li><a href="/#system" className="hover:text-white" data-testid="footer-link-system">Full System</a></li>
-              <li><a href="/#process" className="hover:text-white" data-testid="footer-link-how">How It Works</a></li>
-              <li><a href="/#faq" className="hover:text-white" data-testid="footer-link-faq">FAQ</a></li>
-              <li><Link to="/contact" className="hover:text-white" data-testid="footer-link-contact">Contact</Link></li>
+            <ul className="mt-4 space-y-1 text-white/75 text-sm">
+              <li><Link to="/" className="inline-block py-1.5 hover:text-white" data-testid="footer-link-home">Home</Link></li>
+              <li><a href="/#receptionist" className="inline-block py-1.5 hover:text-white" data-testid="footer-link-receptionist">AI Receptionist</a></li>
+              <li><a href="/#system" className="inline-block py-1.5 hover:text-white" data-testid="footer-link-system">Full System</a></li>
+              <li><a href="/#process" className="inline-block py-1.5 hover:text-white" data-testid="footer-link-how">How It Works</a></li>
+              <li><a href="/#faq" className="inline-block py-1.5 hover:text-white" data-testid="footer-link-faq">FAQ</a></li>
+              <li><Link to="/contact" className="inline-block py-1.5 hover:text-white" data-testid="footer-link-contact">Contact</Link></li>
             </ul>
           </div>
 
-          <div className="md:col-span-4">
-            <div className="msb-eyebrow text-white/50">Follow</div>
-            <ul className="mt-4 space-y-3 text-white/75 text-sm">
-              <li className="flex items-center gap-2">
-                <Instagram className="h-4 w-4 text-[#d4af37]" />
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white"
-                  data-testid="footer-instagram"
-                >
-                  @medspabookings.co_
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Facebook className="h-4 w-4 text-[#d4af37]" />
-                <a
-                  href={FACEBOOK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white"
-                  data-testid="footer-facebook"
-                >
-                  MedSpaBookings.co on Facebook
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
 
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row gap-4 md:items-center md:justify-between text-xs text-white/45">
           <span>© {year} MARCO GLOBAL LLC. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link to="/privacy" className="hover:text-white" data-testid="footer-privacy">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-white" data-testid="footer-terms">Terms of Service</Link>
-            <Link to="/cookies" className="hover:text-white" data-testid="footer-cookies">Cookie Policy</Link>
-            <Link to="/disclaimer" className="hover:text-white" data-testid="footer-disclaimer">Disclaimer</Link>
+            <Link to="/privacy" className="inline-block py-2 hover:text-white" data-testid="footer-privacy">Privacy Policy</Link>
+            <Link to="/terms" className="inline-block py-2 hover:text-white" data-testid="footer-terms">Terms of Service</Link>
+            <Link to="/cookies" className="inline-block py-2 hover:text-white" data-testid="footer-cookies">Cookie Policy</Link>
+            <Link to="/disclaimer" className="inline-block py-2 hover:text-white" data-testid="footer-disclaimer">Disclaimer</Link>
           </div>
         </div>
       </div>

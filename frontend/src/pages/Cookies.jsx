@@ -35,7 +35,7 @@ export default function Cookies() {
 
         <h2>3. Third-party providers</h2>
         <p>
-          The site is hosted on GitHub Pages and loads fonts from Google Fonts.
+          The site is hosted on GitHub Pages and loads fonts from Google Fonts and one photo from Unsplash.
           These providers may process standard technical information, such as
           your IP address, to deliver the site. Each operates under its own
           privacy and cookie policies.
@@ -49,7 +49,7 @@ export default function Cookies() {
         <h2>5. Updates</h2>
         <p>
           We may update this Cookie Policy from time to time, for example if we
-          add analytics in future. The "last updated" date above reflects the
+          add analytics in the future. The "last updated" date above reflects the
           most recent revision.
         </p>
 

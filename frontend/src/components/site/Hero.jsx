@@ -6,10 +6,10 @@ import {
   Stethoscope,
 } from "lucide-react";
 import DualCTA from "./DualCTA";
-import { BOOKING_EMAIL } from "@/lib/booking";
+import { BOOKING_EMAIL, WHATSAPP_HREF } from "@/lib/booking";
 
 const HERO_IMG =
-  "https://images.unsplash.com/photo-1759262151080-e05ba1c6294f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwyfHxtZWRpY2FsJTIwYWVzdGhldGljJTIwY2xpbmljJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzc3NzA1MDk1fDA&ixlib=rb-4.1.0&q=85";
+  "https://images.unsplash.com/photo-1759262151080-e05ba1c6294f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwyfHxtZWRpY2FsJTIwYWVzdGhldGljJTIwY2xpbmljJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzc3NzA1MDk1fDA&ixlib=rb-4.1.0&q=80&w=1200&auto=format";
 
 export default function Hero() {
   return (
@@ -19,7 +19,7 @@ export default function Hero() {
       data-testid="hero-section"
     >
       <div className="hero-blob bg-[#eedea8]/60 w-[420px] h-[420px] rounded-full -top-32 -left-24" />
-      <div className="hero-blob bg-[#0f2540]/8 w-[360px] h-[360px] rounded-full -bottom-32 -right-16" />
+      <div className="hero-blob bg-[#0f2540]/10 w-[360px] h-[360px] rounded-full -bottom-32 -right-16" />
 
       <div className="msb-container relative">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -47,11 +47,21 @@ export default function Hero() {
               <DualCTA source="hero" size="lg" withTestCall />
             </div>
 
-            <p className="mt-5 text-sm text-[#888888] max-w-xl">
+            <p className="mt-5 text-sm text-[#6b6b6b] max-w-xl">
               The test call is free: one call to your public line, with your
-              permission, and no access to your systems. Prefer email? Write to{" "}
+              permission, and no access to your systems. Prefer to write? Email{" "}
               <a href={`mailto:${BOOKING_EMAIL}`} className="underline text-[#0f2540]">
                 {BOOKING_EMAIL}
+              </a>{" "}
+              or{" "}
+              <a
+                href={WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline text-[#0f2540]"
+                data-testid="hero-whatsapp"
+              >
+                message us on WhatsApp
               </a>
               .
             </p>
@@ -89,15 +99,15 @@ export default function Hero() {
             </div>
 
             <div
-              className="absolute -bottom-8 -left-4 sm:-left-8 lg:-left-16 w-[88%] sm:w-[85%] lg:w-[110%] backdrop-blur-xl bg-white/92 border border-[#eedea8]/60 rounded-2xl shadow-[0_25px_60px_-15px_rgba(15,37,64,0.22)] p-4 sm:p-5"
+              className="absolute -bottom-8 -left-4 sm:-left-8 lg:-left-16 w-[88%] sm:w-[85%] lg:w-[110%] backdrop-blur-xl bg-white/95 border border-[#eedea8]/60 rounded-2xl shadow-[0_25px_60px_-15px_rgba(15,37,64,0.22)] p-4 sm:p-5"
               data-testid="hero-dashboard-card"
             >
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[#d4af37] msb-pulse" />
-                  <span className="text-xs uppercase tracking-wider text-[#888]">How a call is handled</span>
+                  <span className="text-xs uppercase tracking-wider text-[#6b6b6b]">How a call is handled</span>
                 </div>
-                <span className="text-[10px] font-medium text-[#d4af37]">EXAMPLE</span>
+                <span className="text-[10px] font-semibold tracking-wide text-[#8a6d1b]">EXAMPLE</span>
               </div>
 
               <div className="space-y-2.5">
@@ -133,7 +143,7 @@ const Row = ({ icon, title, meta, tone }) => {
       </div>
       <div className="flex-1 min-w-0">
         <div className="text-sm font-medium leading-tight">{title}</div>
-        <div className={`text-[11px] mt-0.5 ${isDark ? "text-white/70" : "text-[#888]"}`}>{meta}</div>
+        <div className={`text-[11px] mt-0.5 ${isDark ? "text-white/70" : "text-[#6b6b6b]"}`}>{meta}</div>
       </div>
     </div>
   );

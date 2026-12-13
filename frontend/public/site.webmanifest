@@ -1,7 +1,7 @@
 {
   "name": "MedSpaBookings.co",
   "short_name": "MedSpaBookings",
-  "description": "Fill your med spa calendar with high-intent appointments.",
+  "description": "A done-for-you AI receptionist for U.S. med spas' missed and after-hours calls.",
   "icons": [
     { "src": "/favicon-16x16.png", "sizes": "16x16", "type": "image/png" },
     { "src": "/favicon-32x32.png", "sizes": "32x32", "type": "image/png" },

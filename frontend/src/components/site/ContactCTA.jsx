@@ -1,6 +1,6 @@
-import { Mail } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import DualCTA from "./DualCTA";
-import { BOOKING_EMAIL } from "@/lib/booking";
+import { BOOKING_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_HREF } from "@/lib/booking";
 
 export default function ContactCTA() {
   return (
@@ -24,7 +24,7 @@ export default function ContactCTA() {
             <DualCTA source="contact" variant="dark" align="center" size="lg" withTestCall />
           </div>
 
-          <div className="mt-10 inline-flex items-center bg-white/5 border border-white/10 backdrop-blur rounded-2xl px-6 py-4">
+          <div className="mt-10 inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-8 bg-white/5 border border-white/10 backdrop-blur rounded-2xl px-6 py-4">
             <a
               href={`mailto:${BOOKING_EMAIL}`}
               className="flex items-center gap-2 text-white/85 hover:text-white text-sm md:text-base"
@@ -32,6 +32,16 @@ export default function ContactCTA() {
             >
               <Mail className="h-4 w-4 text-[#d4af37]" />
               {BOOKING_EMAIL}
+            </a>
+            <a
+              href={WHATSAPP_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center whitespace-nowrap gap-2 text-white/85 hover:text-white text-sm md:text-base"
+              data-testid="contact-cta-whatsapp"
+            >
+              <MessageCircle className="h-4 w-4 text-[#d4af37]" />
+              WhatsApp {WHATSAPP_DISPLAY}
             </a>
           </div>
         </div>
