@@ -3,6 +3,8 @@
  * MedSpaBookings mailbox. No calendar embed, no chat widget, no backend.
  */
 export const BOOKING_EMAIL = "hello@medspabookings.co";
+export const WHATSAPP_DISPLAY = "+1 662 344 5067";
+export const WHATSAPP_HREF = "https://wa.me/16623445067";
 
 const mailto = (subject, body = "") =>
   `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}` +

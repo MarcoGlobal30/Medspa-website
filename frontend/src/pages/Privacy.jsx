@@ -6,7 +6,7 @@ export default function Privacy() {
     <>
       <Seo
         title="Privacy Policy — MedSpaBookings.co"
-        description="How MedSpaBookings.co (MARCO GLOBAL LLC) collects, uses, and protects your information when you visit our website or contact us by email."
+        description="How MedSpaBookings.co (MARCO GLOBAL LLC) collects, uses, and protects your information when you visit our website or contact us by email or WhatsApp."
         path="/privacy"
       />
       <LegalLayout title="Privacy Policy" eyebrow="Legal" lastUpdated="December 2026">
@@ -15,15 +15,15 @@ export default function Privacy() {
           respects your privacy. This Privacy Policy explains how we collect, use,
           and protect information you provide when you visit{" "}
           <a href="https://medspabookings.co">medspabookings.co</a> or contact
-          us by email.
+          us by email or WhatsApp.
         </p>
 
         <h2>1. Information we collect</h2>
         <ul>
           <li>
             <strong>Direct communications:</strong> Information you send to{" "}
-            <a href="mailto:hello@medspabookings.co">hello@medspabookings.co</a>,
-            such as your name, email address,
+            <a href="mailto:hello@medspabookings.co">hello@medspabookings.co</a>{" "}
+            or by WhatsApp, such as your name, email address, phone number,
             clinic name, and the content of your message.
           </li>
           <li>
@@ -40,7 +40,7 @@ export default function Privacy() {
 
         <h2>2. How we use your information</h2>
         <ul>
-          <li>To respond to inquiries you send by email.</li>
+          <li>To respond to inquiries you send by email or WhatsApp.</li>
           <li>To arrange and follow up on a call you have asked for.</li>
           <li>To comply with applicable legal obligations.</li>
         </ul>
@@ -65,7 +65,7 @@ export default function Privacy() {
         <h2>5. Service providers</h2>
         <p>
           We use third parties to operate our website and communicate with you,
-          including GitHub Pages (website hosting), Google Workspace (email),
+          including GitHub Pages (website hosting), Google Workspace (email), WhatsApp (messages you choose to send us),
           Google Fonts (web fonts), and Unsplash (the homepage photo). Each processes data under its own
           privacy policy.
         </p>

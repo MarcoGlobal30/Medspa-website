@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Sparkles, Mail, Globe } from "lucide-react";
+import { Sparkles, Mail, MessageCircle, Globe } from "lucide-react";
+import { WHATSAPP_DISPLAY, WHATSAPP_HREF } from "@/lib/booking";
 import DualCTA from "./DualCTA";
 
 const FOOTER_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "hello@medspabookings.co";
@@ -60,6 +61,18 @@ export default function Footer({ stickyPad = false }) {
                     data-testid="footer-email"
                   >
                     {FOOTER_EMAIL}
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <MessageCircle className="h-4 w-4 text-[#d4af37]" />
+                  <a
+                    href={WHATSAPP_HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white"
+                    data-testid="footer-whatsapp"
+                  >
+                    WhatsApp {WHATSAPP_DISPLAY}
                   </a>
                 </li>
                 <li className="flex items-center gap-2">

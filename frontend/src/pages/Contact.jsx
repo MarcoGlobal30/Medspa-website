@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { Sparkles, Mail, MapPin, ArrowLeft } from "lucide-react";
+import { Sparkles, Mail, MessageCircle, MapPin, ArrowLeft } from "lucide-react";
 import DualCTA from "@/components/site/DualCTA";
 import Footer from "@/components/site/Footer";
 import Seo from "@/components/site/Seo";
 import { trackEvent } from "@/lib/scroll";
+import { WHATSAPP_DISPLAY, WHATSAPP_HREF } from "@/lib/booking";
 
 const BRAND_EMAIL = process.env.REACT_APP_BRAND_EMAIL || "hello@medspabookings.co";
 
@@ -17,6 +18,16 @@ const CHANNELS = [
     icon: (cls) => <Mail className={cls} />,
     testid: "contact-card-email",
   },
+  {
+    key: "whatsapp",
+    label: "WhatsApp",
+    value: WHATSAPP_DISPLAY,
+    href: WHATSAPP_HREF,
+    external: true,
+    accent: "#128C7E",
+    icon: (cls) => <MessageCircle className={cls} />,
+    testid: "contact-card-whatsapp",
+  },
 ];
 
 export default function Contact() {
@@ -24,7 +35,7 @@ export default function Contact() {
     <main className="bg-white min-h-screen flex flex-col" data-testid="contact-page">
       <Seo
         title="Contact — MedSpaBookings.co"
-        description="Book a call with MedSpaBookings.co or reach us directly by email."
+        description="Book a call with MedSpaBookings.co or reach us directly by email or WhatsApp."
         path="/contact"
       />
       <header className="bg-[#0f2540] text-white">
@@ -52,7 +63,7 @@ export default function Contact() {
               Let's talk about your missed calls.
             </h1>
             <p className="msb-body mt-5">
-              Email us to book a call. Every message goes to the founder.
+              Email us to book a call, or message us on WhatsApp. Every message goes to the founder.
             </p>
             <div className="mt-9 flex justify-center">
               <DualCTA source="contact_page" align="center" size="lg" />
@@ -61,7 +72,7 @@ export default function Contact() {
 
           {/* Channel grid */}
           <div
-            className="mt-16 max-w-sm mx-auto grid grid-cols-1 gap-4"
+            className="mt-16 max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4"
             data-testid="contact-channels-grid"
           >
             {CHANNELS.map((c) => (
